@@ -28,7 +28,7 @@ Code, commentaires et messages de commit en anglais ; documentation en français
 - Un commit par action, sur la branche `v1`. Avant chaque commit : `scripts/check.sh` doit afficher `CHECK OK`.
 - Tout comportement nouveau arrive avec son test.
 - Dire clairement ce qui n'a pas pu être testé.
-- Pas de texte affiché en dur dans le code : tout passe par `strings.xml`.
+- Pas de texte affiché en dur dans le code : tout passe par `strings.xml`, dans les 9 langues (skill `traduire`).
 
 ## Commandes
 - Installer le SDK sur une machine neuve : `scripts/setup-sdk.sh`
@@ -39,6 +39,7 @@ Code, commentaires et messages de commit en anglais ; documentation en français
 ## Garde-fous automatiques
 - Permissions : liste blanche `allowedPermissions` dans `app/build.gradle.kts`, contrôlée sur le manifeste fusionné
   (debug et release). N'y ajouter une permission qu'avec une raison écrite et l'accord du propriétaire.
+- `TranslationsTest` : aucun texte manquant ni partie variable différente dans une langue.
 - `PrivacyTest` : sauvegarde et transfert d'appareil désactivés.
 
 ## Format d'export

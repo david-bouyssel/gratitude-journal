@@ -14,9 +14,11 @@
         android:fullBackupContent="@xml/full_backup_content"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
+        android:localeConfig="@xml/locales_config"
         android:supportsRtl="true"
         android:usesCleartextTraffic="false"
-        android:theme="@style/Theme.Gratitude">
+        android:theme="@style/Theme.Gratitude"
+        tools:targetApi="33">
 
         <activity
             android:name=".MainActivity"
@@ -43,6 +45,16 @@
                 <action android:name="android.intent.action.TIMEZONE_CHANGED" />
             </intent-filter>
         </receiver>
+
+        <!-- Before Android 13, AppCompat remembers the language chosen in the app. -->
+        <service
+            android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
+            android:enabled="false"
+            android:exported="false">
+            <meta-data
+                android:name="autoStoreLocales"
+                android:value="true" />
+        </service>
 
         <!-- Emoji come from the system font: never ask another app to download one. -->
         <provider

@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Navigation -->
+    <string name="tab_today">Hoje</string>
+    <string name="tab_calendar">Calendário</string>
+    <string name="tab_stats">Estatísticas</string>
+    <string name="tab_settings">Ajustes</string>
+
+    <!-- Reminder notification -->
+    <string name="reminder_channel">Lembrete diário</string>
+    <string name="reminder_title">Um momento de gratidão</string>
+    <string name="reminder_text">A quem ou a que você gostaria de agradecer hoje?</string>
+
+    <!-- Locked app -->
+    <string name="lock_title">Seu diário está bloqueado</string>
+    <string name="lock_unlock">Desbloquear</string>
+    <string name="lock_prompt">Confirme que é você</string>
+
+    <!-- Startup problem -->
+    <string name="locked_title">Não é possível abrir seu diário</string>
+    <string name="locked_message">A chave de criptografia dele não está mais disponível neste celular. Nada foi apagado.</string>
+
+    <!-- Buttons and generic words -->
+    <string name="action_save">Salvar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_back">Voltar</string>
+    <string name="action_ok">OK</string>
+
+    <!-- Writing a day -->
+    <string name="day_title">O que você agradece hoje?</string>
+    <string name="day_title_past">O que você agradecia nesse dia?</string>
+    <string name="day_recipient">A quem?</string>
+    <string name="day_text">Agradeço por…</string>
+    <string name="day_category">Categoria (opcional)</string>
+    <string name="day_category_none">Sem categoria</string>
+    <string name="day_add">Adicionar um agradecimento</string>
+    <!-- %1$d: position of the gratitude in the day, 1 to 3 -->
+    <string name="day_remove">Remover o agradecimento %1$d</string>
+    <string name="day_saved">Salvo</string>
+    <string name="day_error_recipient">Escolha alguém</string>
+    <string name="day_error_text">Escreva algumas palavras</string>
+    <string name="day_error_too_long">Este texto é longo demais</string>
+    <string name="day_discard_title">Sair sem salvar?</string>
+    <string name="day_discard_message">Suas alterações neste dia serão perdidas.</string>
+    <string name="day_discard_confirm">Sair</string>
+
+    <!-- Calendar -->
+    <string name="calendar_previous">Mês anterior</string>
+    <string name="calendar_next">Próximo mês</string>
+    <string name="calendar_empty_day">Nada foi escrito neste dia.</string>
+    <string name="calendar_write">Escrever</string>
+    <string name="calendar_edit">Editar</string>
+    <!-- Read aloud for a day of the calendar. %1$s: full date, %2$s: number of gratitudes -->
+    <string name="calendar_day_description">%1$s, %2$s</string>
+    <plurals name="gratitude_count">
+        <item quantity="one">%d agradecimento</item>
+        <item quantity="many">%d agradecimentos</item>
+        <item quantity="other">%d agradecimentos</item>
+    </plurals>
+
+    <!-- Statistics -->
+    <string name="stats_empty">Suas estatísticas aparecerão aqui quando você tiver escrito alguns agradecimentos.</string>
+    <string name="stats_streak">Sequência atual</string>
+    <string name="stats_best_streak">Maior sequência</string>
+    <string name="stats_months">Agradecimentos dos últimos seis meses</string>
+    <string name="stats_period_month">30 dias</string>
+    <string name="stats_period_year">12 meses</string>
+    <string name="stats_period_all">Tudo</string>
+    <string name="stats_days">Dias escritos</string>
+    <string name="stats_gratitudes">Agradecimentos</string>
+    <string name="stats_who">A quem você agradece</string>
+    <string name="stats_categories">Categorias</string>
+    <string name="stats_words">Suas palavras frequentes</string>
+    <string name="stats_others">Todos os outros</string>
+    <string name="stats_period_empty">Nada foi escrito neste período.</string>
+    <plurals name="day_count">
+        <item quantity="one">%d dia</item>
+        <item quantity="many">%d dias</item>
+        <item quantity="other">%d dias</item>
+    </plurals>
+
+    <!-- Settings -->
+    <string name="settings_reminder">Lembrete</string>
+    <string name="settings_reminder_daily">Lembrete diário</string>
+    <string name="settings_reminder_daily_summary">Só se você não tiver escrito nada no dia</string>
+    <string name="settings_reminder_time">Horário</string>
+    <!-- %1$s: time of day, such as 8:00 PM. The phone may delay the reminder to save battery. -->
+    <string name="settings_reminder_time_summary">Por volta de %1$s, o celular pode atrasar um pouco</string>
+    <string name="settings_follow_up">Segundo lembrete</string>
+    <string name="settings_follow_up_summary">Uma hora depois, uma única vez, se você ainda não tiver escrito</string>
+    <string name="settings_reminder_blocked">As notificações estão bloqueadas</string>
+    <string name="settings_reminder_blocked_summary">Toque para permiti-las nas configurações do celular</string>
+    <string name="settings_appearance">Aparência</string>
+    <string name="settings_theme">Tema</string>
+    <string name="settings_language">Idioma</string>
+    <string name="theme_system">Igual ao celular</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Escuro</string>
+    <string name="settings_lists">Listas</string>
+    <string name="settings_recipients">Destinatários</string>
+    <string name="settings_recipients_summary">As pessoas a quem você agradece</string>
+    <string name="settings_categories">Categorias</string>
+    <string name="settings_categories_summary">Os assuntos dos seus agradecimentos</string>
+
+    <string name="settings_privacy">Privacidade</string>
+    <string name="settings_lock">Bloquear o app</string>
+    <string name="settings_lock_summary">Pedir sua digital, seu rosto ou o código do celular ao abrir</string>
+    <string name="settings_lock_unavailable">Configure primeiro um bloqueio de tela neste celular</string>
+    <string name="settings_data">Dados</string>
+    <string name="settings_export">Exportar</string>
+    <string name="settings_export_summary">Salvar uma cópia do seu diário em um arquivo</string>
+
+    <!-- Export -->
+    <string name="export_title">Exportar o diário</string>
+    <string name="export_intro">Seu diário só existe neste celular. Se você perder o celular ou desinstalar o app, este arquivo é a única forma de recuperá-lo.</string>
+    <string name="export_protect">Proteger com uma senha</string>
+    <string name="export_unprotected_warning">Sem senha, qualquer pessoa que obtiver o arquivo poderá ler seu diário.</string>
+    <string name="export_password_warning">Guarde bem esta senha: sem ela, ninguém consegue abrir o arquivo, nem você.</string>
+    <string name="export_password">Senha</string>
+    <string name="export_password_again">Repita a senha</string>
+    <!-- %1$d: minimum number of characters -->
+    <string name="export_password_short">Pelo menos %1$d caracteres</string>
+    <string name="export_password_mismatch">As duas senhas são diferentes</string>
+    <string name="export_button">Escolher onde salvar</string>
+    <plurals name="export_done">
+        <item quantity="one">%d agradecimento exportado</item>
+        <item quantity="many">%d agradecimentos exportados</item>
+        <item quantity="other">%d agradecimentos exportados</item>
+    </plurals>
+    <string name="export_failed">Não foi possível gravar o arquivo. Tente outro lugar.</string>
+
+    <string name="settings_import">Importar</string>
+    <string name="settings_import_summary">Recuperar um diário salvo em um arquivo</string>
+
+    <!-- Import -->
+    <string name="import_title">Importar um diário</string>
+    <string name="import_intro">Escolha um arquivo exportado por este app. Você verá o que ele contém antes de qualquer mudança.</string>
+    <string name="import_choose">Escolher um arquivo</string>
+    <string name="import_password_needed">Este arquivo está protegido. Digite a senha escolhida na exportação.</string>
+    <string name="import_password_wrong">Senha incorreta ou arquivo danificado</string>
+    <string name="import_open">Abrir</string>
+    <plurals name="import_found">
+        <item quantity="one">Este arquivo contém %d agradecimento</item>
+        <item quantity="many">Este arquivo contém %d agradecimentos</item>
+        <item quantity="other">Este arquivo contém %d agradecimentos</item>
+    </plurals>
+    <!-- %1$s and %2$s: full dates -->
+    <string name="import_dates">De %1$s a %2$s</string>
+    <plurals name="import_unusable">
+        <item quantity="one">%d item do arquivo não pode ser usado e ficará de fora</item>
+        <item quantity="many">%d itens do arquivo não podem ser usados e ficarão de fora</item>
+        <item quantity="other">%d itens do arquivo não podem ser usados e ficarão de fora</item>
+    </plurals>
+    <string name="import_merge">Mesclar</string>
+    <string name="import_merge_help">Adicionar o arquivo ao seu diário. Se um dia já tiver três agradecimentos, os seus são mantidos.</string>
+    <string name="import_replace">Substituir</string>
+    <string name="import_replace_help">Apagar seu diário e suas listas atuais e usar os do arquivo.</string>
+    <string name="import_replace_confirm_title">Substituir tudo?</string>
+    <string name="import_replace_confirm">Seu diário atual será apagado para sempre.</string>
+    <!-- Each number is announced as "Added: 12" -->
+    <string name="import_result_added">Adicionados: %1$d</string>
+    <string name="import_result_present">Já no seu diário: %1$d</string>
+    <string name="import_result_full">Deixados de fora porque o dia estava completo: %1$d</string>
+    <string name="import_result_done">Importação concluída</string>
+    <string name="import_error_format">Este arquivo não foi exportado por este app ou está danificado.</string>
+    <string name="import_error_newer">Este arquivo vem de uma versão mais recente do app. Atualize o app e tente de novo.</string>
+    <string name="import_error_read">Não foi possível ler o arquivo.</string>
+
+    <string name="settings_reset">Apagar tudo</string>
+    <string name="settings_reset_summary">Recomeçar com um app vazio</string>
+
+    <!-- Erasing everything -->
+    <string name="reset_title">Apagar tudo</string>
+    <string name="reset_message">Seus agradecimentos, suas listas e seus ajustes serão apagados para sempre deste celular. Os arquivos que você exportou não são afetados.</string>
+    <string name="reset_advice">Para guardar uma cópia, exporte seu diário antes.</string>
+    <string name="reset_closing">O app vai fechar. Abra-o de novo para recomeçar do zero.</string>
+    <string name="reset_understood">Entendo que nada poderá ser recuperado</string>
+    <string name="reset_button">Apagar tudo agora</string>
+    <string name="reset_failed">O Android se recusou a apagar os dados. Você pode fazer isso nas configurações do celular, na página de armazenamento deste app.</string>
+
+    <!-- Editing the recipients and categories -->
+    <string name="labels_help">Desative os itens de que você não precisa. Os que você adicionou podem ser renomeados, e excluídos enquanto nunca tiverem sido usados.</string>
+    <string name="labels_add">Adicionar um item</string>
+    <string name="labels_rename">Renomear</string>
+    <string name="labels_name">Nome</string>
+    <!-- %1$s: name of the entry -->
+    <string name="labels_rename_description">Renomear %1$s</string>
+    <string name="labels_delete_description">Excluir %1$s</string>
+    <string name="labels_error_duplicate">Este nome já está na lista</string>
+    <string name="labels_error_too_long">Este nome é longo demais</string>
+
+    <!-- Built-in recipients -->
+    <string name="recipient_spouse">Cônjuge</string>
+    <string name="recipient_parent">Mãe ou pai</string>
+    <string name="recipient_child">Filho ou filha</string>
+    <string name="recipient_sibling">Irmão ou irmã</string>
+    <string name="recipient_grandparent">Avô ou avó</string>
+    <string name="recipient_family">Outros familiares</string>
+    <string name="recipient_friend">Amigo ou amiga</string>
+    <string name="recipient_colleague">Colega</string>
+    <string name="recipient_teacher">Professor ou mentor</string>
+    <string name="recipient_caregiver">Quem cuida de mim</string>
+    <string name="recipient_neighbor">Vizinho ou vizinha</string>
+    <string name="recipient_stranger">Pessoa desconhecida</string>
+    <string name="recipient_god">Deus</string>
+    <string name="recipient_nature">A natureza</string>
+    <string name="recipient_self">Eu</string>
+    <string name="recipient_other">Outro</string>
+
+    <!-- Built-in categories -->
+    <string name="category_family">Família</string>
+    <string name="category_friendship">Amizade</string>
+    <string name="category_love">Amor</string>
+    <string name="category_health">Saúde</string>
+    <string name="category_work">Trabalho</string>
+    <string name="category_help">Ajuda recebida</string>
+    <string name="category_learning">Aprendizado</string>
+    <string name="category_spirituality">Espiritualidade</string>
+    <string name="category_nature">Natureza</string>
+    <string name="category_food">Comida</string>
+    <string name="category_home">Casa</string>
+    <string name="category_leisure">Lazer</string>
+    <string name="category_small_joys">Pequenas alegrias</string>
+</resources>

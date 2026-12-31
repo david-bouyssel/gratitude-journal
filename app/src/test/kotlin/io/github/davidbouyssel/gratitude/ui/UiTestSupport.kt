@@ -37,7 +37,7 @@ val TestToday: LocalDate = LocalDate.of(2027, 1, 15)
 
 const val PHONE = "w400dp-h850dp-xhdpi"
 
-private val screenshotOptions = RoborazziOptions(
+val screenshotOptions = RoborazziOptions(
     // Tolerates invisible anti-aliasing noise between machines, not a moved or recolored element.
     compareOptions = RoborazziOptions.CompareOptions(changeThreshold = 0.001f),
 )

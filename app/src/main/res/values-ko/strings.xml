@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Navigation -->
+    <string name="tab_today">오늘</string>
+    <string name="tab_calendar">달력</string>
+    <string name="tab_stats">통계</string>
+    <string name="tab_settings">설정</string>
+
+    <!-- Reminder notification -->
+    <string name="reminder_channel">매일 알림</string>
+    <string name="reminder_title">감사의 순간</string>
+    <string name="reminder_text">오늘은 누구에게, 무엇에 감사하고 싶으세요?</string>
+
+    <!-- Locked app -->
+    <string name="lock_title">일기가 잠겨 있습니다</string>
+    <string name="lock_unlock">잠금 해제</string>
+    <string name="lock_prompt">본인임을 확인해 주세요</string>
+
+    <!-- Startup problem -->
+    <string name="locked_title">일기를 열 수 없습니다</string>
+    <string name="locked_message">이 휴대전화에서 암호화 키를 더 이상 사용할 수 없습니다. 지워진 내용은 없습니다.</string>
+
+    <!-- Buttons and generic words -->
+    <string name="action_save">저장</string>
+    <string name="action_cancel">취소</string>
+    <string name="action_back">뒤로</string>
+    <string name="action_ok">확인</string>
+
+    <!-- Writing a day -->
+    <string name="day_title">오늘 감사한 일은 무엇인가요?</string>
+    <string name="day_title_past">이날 감사한 일은 무엇이었나요?</string>
+    <string name="day_recipient">누구에게?</string>
+    <string name="day_text">감사한 일…</string>
+    <string name="day_category">카테고리(선택)</string>
+    <string name="day_category_none">카테고리 없음</string>
+    <string name="day_add">감사 추가</string>
+    <!-- %1$d: position of the gratitude in the day, 1 to 3 -->
+    <string name="day_remove">%1$d번째 감사 삭제</string>
+    <string name="day_saved">저장했습니다</string>
+    <string name="day_error_recipient">대상을 선택하세요</string>
+    <string name="day_error_text">몇 마디 적어 주세요</string>
+    <string name="day_error_too_long">글이 너무 깁니다</string>
+    <string name="day_discard_title">저장하지 않고 나갈까요?</string>
+    <string name="day_discard_message">이날의 변경 사항이 사라집니다.</string>
+    <string name="day_discard_confirm">나가기</string>
+
+    <!-- Calendar -->
+    <string name="calendar_previous">이전 달</string>
+    <string name="calendar_next">다음 달</string>
+    <string name="calendar_empty_day">이날은 기록이 없습니다.</string>
+    <string name="calendar_write">쓰기</string>
+    <string name="calendar_edit">수정</string>
+    <!-- Read aloud for a day of the calendar. %1$s: full date, %2$s: number of gratitudes -->
+    <string name="calendar_day_description">%1$s, %2$s</string>
+    <plurals name="gratitude_count">
+        <item quantity="other">감사 %d개</item>
+    </plurals>
+
+    <!-- Statistics -->
+    <string name="stats_empty">감사를 몇 개 적으면 여기에 통계가 표시됩니다.</string>
+    <string name="stats_streak">현재 연속 기록</string>
+    <string name="stats_best_streak">최장 연속 기록</string>
+    <string name="stats_months">최근 6개월의 감사</string>
+    <string name="stats_period_month">30일</string>
+    <string name="stats_period_year">12개월</string>
+    <string name="stats_period_all">전체</string>
+    <string name="stats_days">기록한 날</string>
+    <string name="stats_gratitudes">감사</string>
+    <string name="stats_who">감사한 대상</string>
+    <string name="stats_categories">카테고리</string>
+    <string name="stats_words">자주 쓰는 단어</string>
+    <string name="stats_others">그 외 모두</string>
+    <string name="stats_period_empty">이 기간에는 기록이 없습니다.</string>
+    <plurals name="day_count">
+        <item quantity="other">%d일</item>
+    </plurals>
+
+    <!-- Settings -->
+    <string name="settings_reminder">알림</string>
+    <string name="settings_reminder_daily">매일 알림</string>
+    <string name="settings_reminder_daily_summary">그날 아직 아무것도 쓰지 않았을 때만</string>
+    <string name="settings_reminder_time">시간</string>
+    <!-- %1$s: time of day, such as 8:00 PM. The phone may delay the reminder to save battery. -->
+    <string name="settings_reminder_time_summary">%1$s쯤, 휴대전화 상태에 따라 조금 늦어질 수 있습니다</string>
+    <string name="settings_follow_up">두 번째 알림</string>
+    <string name="settings_follow_up_summary">아직 쓰지 않았다면 한 시간 뒤에 한 번만</string>
+    <string name="settings_reminder_blocked">알림이 차단되어 있습니다</string>
+    <string name="settings_reminder_blocked_summary">탭하여 휴대전화 설정에서 허용하세요</string>
+    <string name="settings_appearance">화면</string>
+    <string name="settings_theme">테마</string>
+    <string name="settings_language">언어</string>
+    <string name="theme_system">휴대전화와 같게</string>
+    <string name="theme_light">밝게</string>
+    <string name="theme_dark">어둡게</string>
+    <string name="settings_lists">목록</string>
+    <string name="settings_recipients">감사 대상</string>
+    <string name="settings_recipients_summary">감사를 전하는 사람들</string>
+    <string name="settings_categories">카테고리</string>
+    <string name="settings_categories_summary">감사의 주제</string>
+
+    <string name="settings_privacy">개인정보 보호</string>
+    <string name="settings_lock">앱 잠금</string>
+    <string name="settings_lock_summary">앱을 열 때 지문, 얼굴 또는 휴대전화 잠금 번호로 확인합니다</string>
+    <string name="settings_lock_unavailable">먼저 이 휴대전화에 화면 잠금을 설정하세요</string>
+    <string name="settings_data">데이터</string>
+    <string name="settings_export">내보내기</string>
+    <string name="settings_export_summary">일기 사본을 파일로 저장합니다</string>
+
+    <!-- Export -->
+    <string name="export_title">일기 내보내기</string>
+    <string name="export_intro">일기는 이 휴대전화에만 있습니다. 휴대전화를 잃어버리거나 앱을 삭제하면 이 파일이 일기를 되찾을 유일한 방법입니다.</string>
+    <string name="export_protect">비밀번호로 보호</string>
+    <string name="export_unprotected_warning">비밀번호가 없으면 파일을 가진 누구나 일기를 읽을 수 있습니다.</string>
+    <string name="export_password_warning">비밀번호를 잘 보관하세요. 비밀번호가 없으면 본인을 포함해 아무도 파일을 열 수 없습니다.</string>
+    <string name="export_password">비밀번호</string>
+    <string name="export_password_again">비밀번호 확인</string>
+    <!-- %1$d: minimum number of characters -->
+    <string name="export_password_short">%1$d자 이상 입력하세요</string>
+    <string name="export_password_mismatch">두 비밀번호가 다릅니다</string>
+    <string name="export_button">저장 위치 선택</string>
+    <plurals name="export_done">
+        <item quantity="other">감사 %d개를 내보냈습니다</item>
+    </plurals>
+    <string name="export_failed">파일을 쓸 수 없습니다. 다른 위치를 선택해 보세요.</string>
+
+    <string name="settings_import">가져오기</string>
+    <string name="settings_import_summary">파일에 저장한 일기를 되찾습니다</string>
+
+    <!-- Import -->
+    <string name="import_title">일기 가져오기</string>
+    <string name="import_intro">이 앱에서 내보낸 파일을 선택하세요. 변경하기 전에 내용을 먼저 확인할 수 있습니다.</string>
+    <string name="import_choose">파일 선택</string>
+    <string name="import_password_needed">보호된 파일입니다. 내보낼 때 정한 비밀번호를 입력하세요.</string>
+    <string name="import_password_wrong">비밀번호가 틀렸거나 파일이 손상되었습니다</string>
+    <string name="import_open">열기</string>
+    <plurals name="import_found">
+        <item quantity="other">이 파일에는 감사가 %d개 있습니다</item>
+    </plurals>
+    <!-- %1$s and %2$s: full dates -->
+    <string name="import_dates">%1$s부터 %2$s까지</string>
+    <plurals name="import_unusable">
+        <item quantity="other">파일의 항목 %d개는 사용할 수 없어 제외됩니다</item>
+    </plurals>
+    <string name="import_merge">합치기</string>
+    <string name="import_merge_help">파일의 내용을 일기에 추가합니다. 이미 감사가 세 개 있는 날은 기존 내용이 유지됩니다.</string>
+    <string name="import_replace">바꾸기</string>
+    <string name="import_replace_help">현재 일기와 목록을 지우고 파일의 내용을 사용합니다.</string>
+    <string name="import_replace_confirm_title">모두 바꿀까요?</string>
+    <string name="import_replace_confirm">현재 일기가 완전히 지워집니다.</string>
+    <!-- Each number is announced as "Added: 12" -->
+    <string name="import_result_added">추가됨: %1$d</string>
+    <string name="import_result_present">이미 일기에 있음: %1$d</string>
+    <string name="import_result_full">그날이 가득 차서 제외됨: %1$d</string>
+    <string name="import_result_done">가져오기 완료</string>
+    <string name="import_error_format">이 앱에서 내보낸 파일이 아니거나 손상된 파일입니다.</string>
+    <string name="import_error_newer">더 새로운 버전의 앱에서 만든 파일입니다. 앱을 업데이트한 뒤 다시 시도하세요.</string>
+    <string name="import_error_read">파일을 읽을 수 없습니다.</string>
+
+    <string name="settings_reset">모두 지우기</string>
+    <string name="settings_reset_summary">빈 앱으로 다시 시작합니다</string>
+
+    <!-- Erasing everything -->
+    <string name="reset_title">모두 지우기</string>
+    <string name="reset_message">감사 기록, 목록, 설정이 이 휴대전화에서 완전히 지워집니다. 내보낸 파일은 그대로 남습니다.</string>
+    <string name="reset_advice">사본을 남기려면 먼저 일기를 내보내세요.</string>
+    <string name="reset_closing">앱이 닫힙니다. 다시 열면 처음부터 시작할 수 있습니다.</string>
+    <string name="reset_understood">아무것도 되돌릴 수 없음을 이해합니다</string>
+    <string name="reset_button">지금 모두 지우기</string>
+    <string name="reset_failed">Android에서 데이터 삭제를 거부했습니다. 휴대전화 설정에서 이 앱의 저장공간 화면으로 가면 지울 수 있습니다.</string>
+
+    <!-- Editing the recipients and categories -->
+    <string name="labels_help">필요 없는 항목은 끄세요. 직접 추가한 항목은 이름을 바꿀 수 있고, 한 번도 쓰지 않았다면 삭제할 수 있습니다.</string>
+    <string name="labels_add">항목 추가</string>
+    <string name="labels_rename">이름 바꾸기</string>
+    <string name="labels_name">이름</string>
+    <!-- %1$s: name of the entry -->
+    <string name="labels_rename_description">%1$s 이름 바꾸기</string>
+    <string name="labels_delete_description">%1$s 삭제</string>
+    <string name="labels_error_duplicate">이미 목록에 있는 이름입니다</string>
+    <string name="labels_error_too_long">이름이 너무 깁니다</string>
+
+    <!-- Built-in recipients -->
+    <string name="recipient_spouse">배우자</string>
+    <string name="recipient_parent">부모님</string>
+    <string name="recipient_child">자녀</string>
+    <string name="recipient_sibling">형제자매</string>
+    <string name="recipient_grandparent">조부모님</string>
+    <string name="recipient_family">다른 가족</string>
+    <string name="recipient_friend">친구</string>
+    <string name="recipient_colleague">동료</string>
+    <string name="recipient_teacher">선생님 또는 멘토</string>
+    <string name="recipient_caregiver">돌봐 주는 사람</string>
+    <string name="recipient_neighbor">이웃</string>
+    <string name="recipient_stranger">모르는 사람</string>
+    <string name="recipient_god">신</string>
+    <string name="recipient_nature">자연</string>
+    <string name="recipient_self">나 자신</string>
+    <string name="recipient_other">기타</string>
+
+    <!-- Built-in categories -->
+    <string name="category_family">가족</string>
+    <string name="category_friendship">우정</string>
+    <string name="category_love">사랑</string>
+    <string name="category_health">건강</string>
+    <string name="category_work">일</string>
+    <string name="category_help">받은 도움</string>
+    <string name="category_learning">배움</string>
+    <string name="category_spirituality">영성</string>
+    <string name="category_nature">자연</string>
+    <string name="category_food">음식</string>
+    <string name="category_home">집</string>
+    <string name="category_leisure">여가</string>
+    <string name="category_small_joys">작은 기쁨</string>
+</resources>

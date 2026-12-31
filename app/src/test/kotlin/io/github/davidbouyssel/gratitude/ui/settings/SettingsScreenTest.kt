@@ -4,16 +4,19 @@ import android.app.AlarmManager
 import android.app.Application
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.isOff
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.core.content.getSystemService
 import androidx.test.core.app.ApplicationProvider
@@ -21,6 +24,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.davidbouyssel.gratitude.domain.BuiltInLabels
 import io.github.davidbouyssel.gratitude.domain.Label
 import io.github.davidbouyssel.gratitude.domain.LabelKind
+import io.github.davidbouyssel.gratitude.settings.AppLanguage
 import io.github.davidbouyssel.gratitude.settings.Settings
 import io.github.davidbouyssel.gratitude.settings.ThemeChoice
 import io.github.davidbouyssel.gratitude.ui.GratitudeRoot
@@ -65,6 +69,19 @@ class SettingsScreenTest {
         compose.onNodeWithText("Dark").performClick()
         compose.waitUntil(5_000) { runBlocking { test.services.settings.current().theme } == ThemeChoice.DARK }
         compose.onNodeWithText("Dark").assertExists()
+    }
+
+    @Test
+    fun `the app can follow the phone or have its own language`() {
+        val chosen = mutableListOf<AppLanguage?>()
+        compose.setContent {
+            SettingsScreen(Settings(), language = AppLanguage.JAPANESE, onLanguageChange = { chosen += it })
+        }
+        compose.onNode(hasText("Language") and hasText("日本語")).performScrollTo().performClick()
+        compose.onNodeWithText("한국어").performScrollTo().performClick()
+        compose.onNode(hasText("Language") and hasText("日本語")).performClick()
+        compose.onNode(hasText("Same as the phone") and hasAnyAncestor(isDialog())).performClick()
+        assertEquals(listOf(AppLanguage.KOREAN, null), chosen)
     }
 
     @Test

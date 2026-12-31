@@ -51,12 +51,12 @@ import io.github.davidbouyssel.gratitude.domain.JournalRules
 import io.github.davidbouyssel.gratitude.domain.MonthGrid
 import io.github.davidbouyssel.gratitude.ui.common.GratitudeSummary
 import io.github.davidbouyssel.gratitude.ui.common.currentLocale
+import io.github.davidbouyssel.gratitude.ui.common.firstDayOfWeek
 import io.github.davidbouyssel.gratitude.ui.common.longFormat
 import java.time.LocalDate
 import java.time.YearMonth
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
-import java.time.temporal.WeekFields
 
 @Composable
 fun CalendarRoute(repository: JournalRepository, today: LocalDate, onOpenDay: (LocalDate) -> Unit) {
@@ -129,7 +129,7 @@ private fun MonthHeader(month: YearMonth, canGoForward: Boolean, onShowMonth: (Y
 @Composable
 private fun Month(state: CalendarUiState, today: LocalDate, onSelect: (LocalDate) -> Unit) {
     val locale = currentLocale()
-    val firstDay = WeekFields.of(locale).firstDayOfWeek
+    val firstDay = firstDayOfWeek()
     Column {
         // Each day already reads its full date aloud: the column headers would only be noise.
         Row(Modifier.fillMaxWidth().clearAndSetSemantics {}) {

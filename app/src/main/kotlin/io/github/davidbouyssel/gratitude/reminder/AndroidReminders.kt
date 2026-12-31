@@ -8,6 +8,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import androidx.core.app.NotificationCompat
+import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
 import io.github.davidbouyssel.gratitude.GratitudeApp
 import io.github.davidbouyssel.gratitude.MainActivity
@@ -49,8 +50,10 @@ class AndroidReminderNotifier(private val context: Context) : ReminderNotifier {
     private val manager = checkNotNull(context.getSystemService<NotificationManager>())
 
     override fun show() {
+        // Before Android 13, only the activity knows the language chosen in the app.
+        val texts = ContextCompat.getContextForLanguage(context)
         manager.createNotificationChannel(
-            NotificationChannel(CHANNEL, context.getString(R.string.reminder_channel), NotificationManager.IMPORTANCE_DEFAULT),
+            NotificationChannel(CHANNEL, texts.getString(R.string.reminder_channel), NotificationManager.IMPORTANCE_DEFAULT),
         )
         val open = PendingIntent.getActivity(
             context,
@@ -60,8 +63,8 @@ class AndroidReminderNotifier(private val context: Context) : ReminderNotifier {
         )
         val notification = NotificationCompat.Builder(context, CHANNEL)
             .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle(context.getString(R.string.reminder_title))
-            .setContentText(context.getString(R.string.reminder_text))
+            .setContentTitle(texts.getString(R.string.reminder_title))
+            .setContentText(texts.getString(R.string.reminder_text))
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
             .setContentIntent(open)
             .setAutoCancel(true)

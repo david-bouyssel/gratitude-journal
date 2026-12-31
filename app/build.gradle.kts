@@ -37,6 +37,16 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    androidResources {
+        // Only the languages of the app: the libraries bring dozens of others.
+        localeFilters += listOf("en", "fr", "it", "de", "es", "pt", "pt-rBR", "zh", "zh-rCN", "ja", "ko")
+    }
+
+    bundle {
+        // The language is chosen in the app: a Play Store download must contain them all.
+        language { enableSplit = false }
+    }
+
     buildFeatures {
         compose = true
     }

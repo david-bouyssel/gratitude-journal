@@ -28,6 +28,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.davidbouyssel.gratitude.AppServices
 import io.github.davidbouyssel.gratitude.R
 import io.github.davidbouyssel.gratitude.domain.LabelKind
+import io.github.davidbouyssel.gratitude.settings.AppLanguage
 import io.github.davidbouyssel.gratitude.settings.Settings
 import io.github.davidbouyssel.gratitude.settings.ThemeChoice
 import kotlinx.coroutines.launch
@@ -46,6 +47,8 @@ fun SettingsRoute(
     settings?.let { current ->
         SettingsScreen(
             settings = current,
+            language = AppLanguage.current(),
+            onLanguageChange = AppLanguage::choose,
             canLock = services.authenticator.isAvailable(),
             onLockChange = { enabled ->
                 // Turning the lock off also takes proof, or it would protect nothing.
@@ -81,6 +84,8 @@ private val ThemeChoice.label: Int
 @Composable
 fun SettingsScreen(
     settings: Settings,
+    language: AppLanguage? = null,
+    onLanguageChange: (AppLanguage?) -> Unit = {},
     canLock: Boolean = true,
     onLockChange: (Boolean) -> Unit = {},
     onChange: ((Settings) -> Settings) -> Unit = {},
@@ -90,6 +95,7 @@ fun SettingsScreen(
     onOpenReset: () -> Unit = {},
 ) {
     var choosingTheme by rememberSaveable { mutableStateOf(false) }
+    var choosingLanguage by rememberSaveable { mutableStateOf(false) }
 
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         Column(
@@ -120,6 +126,10 @@ fun SettingsScreen(
                 SettingsRow(stringResource(R.string.settings_theme), stringResource(settings.theme.label)) {
                     choosingTheme = true
                 }
+                SettingsRow(
+                    stringResource(R.string.settings_language),
+                    stringResource(language?.ownName ?: R.string.theme_system),
+                ) { choosingLanguage = true }
             }
             SettingsSection(stringResource(R.string.settings_privacy)) {
                 SettingsSwitch(
@@ -159,6 +169,16 @@ fun SettingsScreen(
             selected = settings.theme,
             onSelect = { theme -> onChange { it.copy(theme = theme) } },
             onDismiss = { choosingTheme = false },
+        )
+    }
+    if (choosingLanguage) {
+        ChoiceDialog(
+            title = stringResource(R.string.settings_language),
+            choices = listOf(null to stringResource(R.string.theme_system)) +
+                AppLanguage.entries.map { it to stringResource(it.ownName) },
+            selected = language,
+            onSelect = onLanguageChange,
+            onDismiss = { choosingLanguage = false },
         )
     }
 }

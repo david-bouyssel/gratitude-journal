@@ -52,18 +52,18 @@ object FrequentWords {
         such through today very well will would
         merci gratitude reconnaissant reconnaissante pour dans avec cette celui celle ceux elle elles nous vous leur
         leurs mais plus sans sous être avoir était étaient sont aussi avait avons avez même mêmes notre votre tout tous
-        toute toutes très comme quand quoi dont chez entre alors après avant encore moins aujourd hui fait faire bien
+        toute toutes très comme quand quoi dont chez entre alors après avant encore moins aujourd hui fait faire bien quel quelle voir
         grazie grato grata gratitudine della delle degli dello dall dalla alla alle allo agli nella nelle negli sono
         stato stata essere avere anche come quando quello quella questo questa questi queste molto tutto tutti tutta
-        tutte perché loro nostro vostro oggi dopo prima ancora
+        tutte perché loro nostro vostro oggi dopo prima ancora cosa cose
         danke dankbar dankbarkeit dass eine einen einem einer eines meine meinen meinem meiner dein deine sein seine
         ihre ihren unser unsere nicht auch aber oder wenn weil haben hatte wurde werden sind über unter nach noch sehr
-        schon diese dieser dieses heute mich dich sich euch durch gegen ohne
+        schon diese dieser dieses heute mich dich sich euch durch gegen ohne wofür dafür hast habe bist etwas mehr immer
         gracias agradecido agradecida gratitud para pero porque como cuando donde este esta estos estas esto ella ellos
         ellas nosotros nuestro nuestra vuestro sobre entre hasta desde todo todos toda todas mucho mucha muchos muchas
-        haber sido estar está también hoy muy
+        haber sido estar está también quién hoy muy
         obrigado obrigada gratidão você vocês mais porque quando onde esse essa isso isto dele dela deles delas nosso
-        nossa meus minha minhas seus suas sobre até desde muito muita muitos muitas também hoje pela pelo pelas pelos
+        nossa meus minha minhas seus suas sobre até desde muito muita muitos muitas também hoje quem pela pelo pelas pelos
         感谢 感恩 谢谢 我们 你们 他们 她们 今天 因为 所以 一个 这个 那个 可以 没有 非常 自己
         ありがとう 感謝 です ます した こと もの これ それ あれ ため よう から まで して いる ある くれ くれた 今日 とても
         감사 감사합니다 고마워 고맙습니다 오늘 그리고 하지만 정말 너무 나의 우리 있는 있어서 해서 것이
