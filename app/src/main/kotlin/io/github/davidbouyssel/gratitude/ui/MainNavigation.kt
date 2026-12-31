@@ -32,6 +32,8 @@ import androidx.navigation.compose.rememberNavController
 import io.github.davidbouyssel.gratitude.AppServices
 import io.github.davidbouyssel.gratitude.R
 import io.github.davidbouyssel.gratitude.data.JournalRepository
+import io.github.davidbouyssel.gratitude.ui.common.rememberToday
+import io.github.davidbouyssel.gratitude.ui.day.DayRoute
 
 enum class Tab(val route: String, @StringRes val label: Int) {
     TODAY("today", R.string.tab_today),
@@ -73,7 +75,10 @@ fun MainNavigation(services: AppServices, repository: JournalRepository) {
             startDestination = Tab.TODAY.route,
             modifier = Modifier.padding(padding).consumeWindowInsets(padding),
         ) {
-            Tab.entries.forEach { tab -> composable(tab.route) { ComingSoon(tab) } }
+            composable(Tab.TODAY.route) {
+                DayRoute(repository, rememberToday(services.today), isToday = true)
+            }
+            (Tab.entries - Tab.TODAY).forEach { tab -> composable(tab.route) { ComingSoon(tab) } }
         }
     }
 }

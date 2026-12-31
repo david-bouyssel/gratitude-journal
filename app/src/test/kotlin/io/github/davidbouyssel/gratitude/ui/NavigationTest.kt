@@ -31,7 +31,7 @@ class NavigationTest {
     @Test
     fun `every tab can be reached`() {
         compose.setContent { GratitudeRoot(test.services) }
-        compose.waitUntil(5_000) { compose.onAllNodes(hasText("Calendar")).fetchSemanticsNodes().isNotEmpty() }
+        compose.waitForText("Calendar")
 
         for (label in listOf("Calendar", "Statistics", "Settings", "Today")) {
             val tab = compose.onNode(hasText(label) and hasClickAction())
@@ -46,7 +46,7 @@ class NavigationTest {
             override suspend fun open(): JournalRepository = throw JournalLockedException()
         }
         compose.setContent { GratitudeRoot(AppServices(locked, test.services.settings)) }
-        compose.waitUntil(5_000) { compose.onAllNodes(hasText("cannot be opened", substring = true)).fetchSemanticsNodes().isNotEmpty() }
+        compose.waitForText("cannot be opened")
         compose.onNodeWithText("Nothing has been erased", substring = true).assertExists()
     }
 }

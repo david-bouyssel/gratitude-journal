@@ -11,4 +11,61 @@
     <!-- Startup problem -->
     <string name="locked_title">Your journal cannot be opened</string>
     <string name="locked_message">Its encryption key is no longer available on this phone. Nothing has been erased.</string>
+
+    <!-- Buttons and generic words -->
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_back">Back</string>
+    <string name="action_close">Close</string>
+
+    <!-- Writing a day -->
+    <string name="day_title">What are you grateful for today?</string>
+    <string name="day_title_past">What were you grateful for?</string>
+    <string name="day_recipient">To whom?</string>
+    <string name="day_text">Thank you for…</string>
+    <string name="day_category">Category (optional)</string>
+    <string name="day_category_none">No category</string>
+    <string name="day_add">Add a gratitude</string>
+    <!-- %1$d: position of the gratitude in the day, 1 to 3 -->
+    <string name="day_remove">Remove gratitude %1$d</string>
+    <string name="day_saved">Saved</string>
+    <string name="day_error_recipient">Choose someone</string>
+    <string name="day_error_text">Write a few words</string>
+    <string name="day_error_too_long">This text is too long</string>
+    <string name="day_discard_title">Leave without saving?</string>
+    <string name="day_discard_message">Your changes to this day will be lost.</string>
+    <string name="day_discard_confirm">Leave</string>
+
+    <!-- Built-in recipients -->
+    <string name="recipient_spouse">Spouse</string>
+    <string name="recipient_parent">Parent</string>
+    <string name="recipient_child">Child</string>
+    <string name="recipient_sibling">Brother or sister</string>
+    <string name="recipient_grandparent">Grandparent</string>
+    <string name="recipient_family">Other family</string>
+    <string name="recipient_friend">Friend</string>
+    <string name="recipient_colleague">Colleague</string>
+    <string name="recipient_teacher">Teacher or mentor</string>
+    <string name="recipient_caregiver">Caregiver</string>
+    <string name="recipient_neighbor">Neighbor</string>
+    <string name="recipient_stranger">Stranger</string>
+    <string name="recipient_god">God</string>
+    <string name="recipient_nature">Nature</string>
+    <string name="recipient_self">Myself</string>
+    <string name="recipient_other">Other</string>
+
+    <!-- Built-in categories -->
+    <string name="category_family">Family</string>
+    <string name="category_friendship">Friendship</string>
+    <string name="category_love">Love</string>
+    <string name="category_health">Health</string>
+    <string name="category_work">Work</string>
+    <string name="category_help">Help received</string>
+    <string name="category_learning">Learning</string>
+    <string name="category_spirituality">Spirituality</string>
+    <string name="category_nature">Nature</string>
+    <string name="category_food">Food</string>
+    <string name="category_home">Home</string>
+    <string name="category_leisure">Leisure</string>
+    <string name="category_small_joys">Small joys</string>
 </resources>

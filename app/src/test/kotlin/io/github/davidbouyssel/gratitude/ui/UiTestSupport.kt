@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.onRoot
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
@@ -39,6 +40,11 @@ fun ComposeContentTestRule.checkScreenshot(name: String, dark: Boolean = false, 
     }
     waitForIdle()
     onRoot().captureRoboImage("src/test/screenshots/$name.png", roborazziOptions = screenshotOptions)
+}
+
+/** Database and settings answer from other threads: wait for the result to reach the screen. */
+fun ComposeContentTestRule.waitForText(text: String) = waitUntil(5_000) {
+    onAllNodes(hasText(text, substring = true)).fetchSemanticsNodes().isNotEmpty()
 }
 
 /** Services on an in-memory, unencrypted database: SQLCipher only runs on a device. */
