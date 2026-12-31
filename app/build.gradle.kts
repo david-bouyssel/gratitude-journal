@@ -24,8 +24,28 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    // The signing key is the owner's and never enters the project: scripts/release.sh receives it
+    // through the environment. Without it, the release variant still builds, unsigned.
+    val keystore = providers.environmentVariable("SIGNING_KEYSTORE").orNull
+    signingConfigs {
+        if (keystore != null) {
+            create("release") {
+                storeFile = file(keystore)
+                storePassword = providers.environmentVariable("SIGNING_PASSWORD").get()
+                keyAlias = providers.environmentVariable("SIGNING_ALIAS").get()
+                keyPassword = storePassword // The PKCS12 format has a single password.
+            }
+        }
+    }
+
+    dependenciesInfo {
+        // An encrypted list only Google can read has no place in an app that hides nothing.
+        includeInApk = false
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.findByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")

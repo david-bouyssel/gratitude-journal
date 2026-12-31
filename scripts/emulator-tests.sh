@@ -17,5 +17,5 @@ for path in glob.glob("app/build/outputs/androidTest-results/connected/**/TEST-*
 print(f"\n{total} emulator tests ran")
 PY
 echo "== Restart, lock and full erase"
-python3 scripts/device_checks.py || status=1
+python3 scripts/device_checks.py "${RELEASE_APK:?}" || status=1
 exit $status

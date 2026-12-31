@@ -2,6 +2,7 @@
 """Checks that a test inside the app cannot do: phone restart, lock with the phone code, full erase.
 
 Drives the debug app through adb on an emulator set to English. Exits non-zero on failure.
+With the path of a signed release APK, also checks that the optimized app works.
 """
 import re
 import subprocess
@@ -59,6 +60,15 @@ def tap(label, scroll=False, attempts=20):
     raise SystemExit(f"FAILED: '{label}' is not on screen. Found: {texts}")
 
 
+def open_settings():
+    """Right after a restart, Android may drop the first taps: checks that the page really opened."""
+    for _ in range(10):
+        tap("Settings")
+        if find("Daily reminder"):
+            return
+    raise SystemExit("FAILED: the settings page does not open")
+
+
 def wait_until(description, condition, timeout=90, details=lambda: ""):
     end = time.time() + timeout
     while time.time() < end:
@@ -108,7 +118,7 @@ def check_lock():
     adb("shell", "locksettings", "set-pin", PIN)
     try:
         start_app()
-        tap("Settings")
+        open_settings()
         tap("Lock the app", scroll=True)
         type_pin()
         adb("shell", "am", "force-stop", APP)
@@ -126,7 +136,7 @@ def check_lock():
 def main():
     adb("install", "-r", "-g", "app/build/outputs/apk/debug/app-debug.apk")
     start_app()
-    tap("Settings")
+    open_settings()
     tap("Daily reminder")
     wait_until("turning the reminder on plans an alarm", alarm_planned)
     wait_until("the encrypted journal and its key exist", lambda: "journal.db" in files() and "journal.db.key" in files())
@@ -139,7 +149,7 @@ def main():
 
     check_lock()
 
-    tap("Settings")
+    open_settings()
     tap("Erase everything", scroll=True)
     tap("I understand that nothing can be recovered", scroll=True)
     tap("Erase everything now", scroll=True)
@@ -151,5 +161,26 @@ def main():
     wait_until("the app starts again, empty and unlocked", lambda: find(QUESTION) is not None)
 
 
+def check_release(apk):
+    """The optimized app is the one people install: shrinking may break what works in the debug one."""
+    adb("uninstall", APP)
+    adb("install", apk)
+    start_app()
+    wait_until("the release app opens its encrypted journal", lambda: find(QUESTION) is not None)
+    open_settings()
+    tap("Export", scroll=True)
+    tap("Choose where to save", scroll=True)
+    # The button of Android's own file picker, whose case depends on the version.
+    wait_until("the file picker opens", lambda: find("SAVE") or find("Save"))
+    tap("SAVE" if find("SAVE") else "Save")
+    wait_until("the release app exports a file", lambda: find("0 gratitudes exported") is not None)
+    exported = adb("shell", "cat /sdcard/Download/gratitude-*.json", check=False)
+    if '"format": "gratitude-journal"' not in exported:
+        raise SystemExit(f"FAILED: unexpected export: {exported[:300]}")
+    print("OK: the exported file is readable")
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    main()
+    if len(sys.argv) > 1:
+        check_release(sys.argv[1])
