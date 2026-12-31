@@ -1,6 +1,8 @@
 package io.github.davidbouyssel.gratitude
 
 import android.app.NotificationManager
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.ParcelFileDescriptor
@@ -17,6 +19,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import java.time.LocalDate
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 
 /** The real alarm service, receiver, encrypted journal and notification, end to end. */
 class ReminderOnDeviceTest {
@@ -51,8 +55,28 @@ class ReminderOnDeviceTest {
         Unit
     }
 
-    private fun fireAlarm() =
-        app.sendBroadcast(Intent(app, ReminderReceiver::class.java).setAction(ReminderReceiver.DAILY))
+    /** Returns once the receiver has completely finished, however slow a freshly started emulator is. */
+    private fun fireAlarm() {
+        val finished = CountDownLatch(1)
+        app.sendOrderedBroadcast(
+            Intent(app, ReminderReceiver::class.java)
+                .setAction(ReminderReceiver.DAILY)
+                .addFlags(Intent.FLAG_RECEIVER_FOREGROUND),
+            null,
+            object : BroadcastReceiver() {
+                override fun onReceive(context: Context, intent: Intent) = finished.countDown()
+            },
+            null, 0, null, null,
+        )
+        assertTrue("The receiver never finished", finished.await(60, TimeUnit.SECONDS))
+    }
+
+    private fun diagnosis() = runBlocking {
+        "allowed=${notifications.areNotificationsEnabled()} settings=${app.services.settings.current()} " +
+            "written=${app.services.journal.open().hasEntryOn(LocalDate.now())} " +
+            "channel=${notifications.getNotificationChannel(AndroidReminderNotifier.CHANNEL)} " +
+            "active=${notifications.activeNotifications.map { it.id }}"
+    }
 
     private fun reminderShown(timeout: Long): Boolean {
         val end = SystemClock.elapsedRealtime() + timeout
@@ -73,7 +97,7 @@ class ReminderOnDeviceTest {
     @Test
     fun anEmptyDayIsReminded() {
         fireAlarm()
-        assertTrue(reminderShown(timeout = 10_000))
+        assertTrue(diagnosis(), reminderShown(timeout = 10_000))
     }
 
     @Test
