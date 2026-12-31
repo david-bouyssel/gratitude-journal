@@ -25,15 +25,19 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import io.github.davidbouyssel.gratitude.AppServices
 import io.github.davidbouyssel.gratitude.R
 import io.github.davidbouyssel.gratitude.data.JournalRepository
+import io.github.davidbouyssel.gratitude.ui.calendar.CalendarRoute
 import io.github.davidbouyssel.gratitude.ui.common.rememberToday
 import io.github.davidbouyssel.gratitude.ui.day.DayRoute
+import java.time.LocalDate
 
 enum class Tab(val route: String, @StringRes val label: Int) {
     TODAY("today", R.string.tab_today),
@@ -78,7 +82,19 @@ fun MainNavigation(services: AppServices, repository: JournalRepository) {
             composable(Tab.TODAY.route) {
                 DayRoute(repository, rememberToday(services.today), isToday = true)
             }
-            (Tab.entries - Tab.TODAY).forEach { tab -> composable(tab.route) { ComingSoon(tab) } }
+            composable(Tab.CALENDAR.route) {
+                CalendarRoute(repository, rememberToday(services.today)) { navController.navigate("day/${it.toEpochDay()}") }
+            }
+            composable("day/{day}", listOf(navArgument("day") { type = NavType.LongType })) { backStackEntry ->
+                val date = LocalDate.ofEpochDay(checkNotNull(backStackEntry.arguments).getLong("day"))
+                DayRoute(
+                    repository,
+                    date,
+                    isToday = date == rememberToday(services.today),
+                    onBack = { navController.popBackStack() },
+                )
+            }
+            listOf(Tab.STATS, Tab.SETTINGS).forEach { tab -> composable(tab.route) { ComingSoon(tab) } }
         }
     }
 }

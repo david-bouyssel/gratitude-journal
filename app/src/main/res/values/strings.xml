@@ -36,6 +36,19 @@
     <string name="day_discard_message">Your changes to this day will be lost.</string>
     <string name="day_discard_confirm">Leave</string>
 
+    <!-- Calendar -->
+    <string name="calendar_previous">Previous month</string>
+    <string name="calendar_next">Next month</string>
+    <string name="calendar_empty_day">Nothing written on this day.</string>
+    <string name="calendar_write">Write</string>
+    <string name="calendar_edit">Edit</string>
+    <!-- Read aloud for a day of the calendar. %1$s: full date, %2$s: number of gratitudes -->
+    <string name="calendar_day_description">%1$s, %2$s</string>
+    <plurals name="gratitude_count">
+        <item quantity="one">%d gratitude</item>
+        <item quantity="other">%d gratitudes</item>
+    </plurals>
+
     <!-- Built-in recipients -->
     <string name="recipient_spouse">Spouse</string>
     <string name="recipient_parent">Parent</string>
