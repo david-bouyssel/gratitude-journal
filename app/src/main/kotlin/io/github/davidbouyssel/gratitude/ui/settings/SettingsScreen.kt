@@ -32,7 +32,12 @@ import io.github.davidbouyssel.gratitude.settings.ThemeChoice
 import kotlinx.coroutines.launch
 
 @Composable
-fun SettingsRoute(services: AppServices, onOpenLabels: (LabelKind) -> Unit, onOpenExport: () -> Unit) {
+fun SettingsRoute(
+    services: AppServices,
+    onOpenLabels: (LabelKind) -> Unit,
+    onOpenExport: () -> Unit,
+    onOpenImport: () -> Unit,
+) {
     val settings by services.settings.settings.collectAsStateWithLifecycle(initialValue = null)
     val scope = rememberCoroutineScope()
     settings?.let { current ->
@@ -46,6 +51,7 @@ fun SettingsRoute(services: AppServices, onOpenLabels: (LabelKind) -> Unit, onOp
             },
             onOpenLabels = onOpenLabels,
             onOpenExport = onOpenExport,
+            onOpenImport = onOpenImport,
         )
     }
 }
@@ -64,6 +70,7 @@ fun SettingsScreen(
     onChange: ((Settings) -> Settings) -> Unit = {},
     onOpenLabels: (LabelKind) -> Unit = {},
     onOpenExport: () -> Unit = {},
+    onOpenImport: () -> Unit = {},
 ) {
     var choosingTheme by rememberSaveable { mutableStateOf(false) }
 
@@ -102,6 +109,11 @@ fun SettingsScreen(
                     stringResource(R.string.settings_export),
                     stringResource(R.string.settings_export_summary),
                     onClick = onOpenExport,
+                )
+                SettingsRow(
+                    stringResource(R.string.settings_import),
+                    stringResource(R.string.settings_import_summary),
+                    onClick = onOpenImport,
                 )
             }
         }

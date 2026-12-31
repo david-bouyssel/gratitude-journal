@@ -41,6 +41,12 @@ android {
         compose = true
     }
 
+    sourceSets {
+        // Files read by both the local and the on-device tests.
+        named("test") { resources.directories.add("src/sharedTest/resources") }
+        named("androidTest") { resources.directories.add("src/sharedTest/resources") }
+    }
+
     testOptions {
         unitTests.isIncludeAndroidResources = true
         unitTests.all {

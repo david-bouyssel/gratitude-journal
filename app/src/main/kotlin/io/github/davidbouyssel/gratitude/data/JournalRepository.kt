@@ -4,12 +4,14 @@ import androidx.room.withTransaction
 import io.github.davidbouyssel.gratitude.domain.BuiltInLabels
 import io.github.davidbouyssel.gratitude.domain.Gratitude
 import io.github.davidbouyssel.gratitude.domain.GratitudeDraft
+import io.github.davidbouyssel.gratitude.domain.JournalMerge
 import io.github.davidbouyssel.gratitude.domain.JournalRules
 import io.github.davidbouyssel.gratitude.domain.JournalRules.DayCheck
 import io.github.davidbouyssel.gratitude.domain.JournalSnapshot
 import io.github.davidbouyssel.gratitude.domain.Label
 import io.github.davidbouyssel.gratitude.domain.LabelKind
 import io.github.davidbouyssel.gratitude.domain.LabelRules
+import io.github.davidbouyssel.gratitude.domain.MergeResult
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
@@ -81,6 +83,26 @@ class JournalRepository(
     suspend fun snapshot(): JournalSnapshot = database.withTransaction {
         ensureBuiltInLabels()
         JournalSnapshot(dao.allLabels().map { it.toDomain() }, dao.allGratitudes().map { it.toDomain() })
+    }
+
+    /** Adds [incoming] to the journal without changing anything already there. All or nothing. */
+    suspend fun merge(incoming: JournalSnapshot): MergeResult = database.withTransaction {
+        val result = JournalMerge.merge(snapshot(), incoming, ::newId)
+        dao.insertLabels(result.newLabels.map { it.toEntity() })
+        dao.insertGratitudes(result.newGratitudes.map { it.toEntity() })
+        result
+    }
+
+    /** Erases the journal and puts [incoming] in its place. All or nothing. */
+    suspend fun replaceAll(incoming: JournalSnapshot) = database.withTransaction {
+        // Merging into an empty journal applies the same rules and id checks as a real merge.
+        val result = JournalMerge.merge(JournalSnapshot(BuiltInLabels.all, emptyList()), incoming, ::newId)
+        dao.deleteAllGratitudes()
+        dao.deleteAllLabels()
+        ensureBuiltInLabels()
+        incoming.labels.filter { it.isBuiltIn }.forEach { dao.setHidden(it.id, it.hidden) }
+        dao.insertLabels(result.newLabels.map { it.toEntity() })
+        dao.insertGratitudes(result.newGratitudes.map { it.toEntity() })
     }
 
     /** Also adds the labels introduced by a newer version of the app. */
