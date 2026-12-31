@@ -73,6 +73,7 @@ dependencies {
     implementation(libs.room.ktx)
     ksp(libs.room.compiler)
     implementation(libs.sqlite)
+    implementation(libs.datastore.preferences)
     implementation(libs.sqlcipher)
 
     testImplementation(libs.junit)
