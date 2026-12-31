@@ -3,6 +3,7 @@ package io.github.davidbouyssel.gratitude.ui.calendar
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
@@ -20,6 +21,7 @@ import io.github.davidbouyssel.gratitude.ui.PHONE
 import io.github.davidbouyssel.gratitude.ui.TestServices
 import io.github.davidbouyssel.gratitude.ui.TestToday
 import io.github.davidbouyssel.gratitude.ui.checkScreenshot
+import io.github.davidbouyssel.gratitude.ui.waitFor
 import io.github.davidbouyssel.gratitude.ui.waitForText
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -59,12 +61,12 @@ class CalendarScreenTest {
             test.repository.saveDay(pastDay, listOf(GratitudeDraft(recipientId = "recipient.parent", text = "ses conseils")))
         }
         openCalendar()
-        compose.onNodeWithContentDescription("Tuesday, January 5, 2027, 1 gratitude").performClick()
+        compose.waitFor(hasContentDescription("Tuesday, January 5, 2027, 1 gratitude")).performClick()
         compose.waitForText("ses conseils")
-        compose.onNodeWithText("Edit").performScrollTo().performClick()
+        compose.waitFor(hasText("Edit")).performScrollTo().performClick()
 
         compose.waitForText("What were you grateful for?")
-        compose.onNode(hasText("ses conseils") and hasSetTextAction()).performTextReplacement("sa patience")
+        compose.waitFor(hasText("ses conseils") and hasSetTextAction()).performTextReplacement("sa patience")
         compose.onNodeWithText("Save").performScrollTo().performClick()
         compose.waitForText("Saved")
         assertEquals(listOf("sa patience"), textsOn(pastDay))
@@ -76,11 +78,11 @@ class CalendarScreenTest {
             test.repository.saveDay(pastDay, listOf(GratitudeDraft(recipientId = "recipient.parent", text = "avant")))
         }
         openCalendar()
-        compose.onNodeWithContentDescription("Tuesday, January 5, 2027, 1 gratitude").performClick()
+        compose.waitFor(hasContentDescription("Tuesday, January 5, 2027, 1 gratitude")).performClick()
         compose.waitForText("avant")
-        compose.onNodeWithText("Edit").performScrollTo().performClick()
+        compose.waitFor(hasText("Edit")).performScrollTo().performClick()
         compose.waitForText("What were you grateful for?")
-        compose.onNode(hasText("avant") and hasSetTextAction()).performTextReplacement("après")
+        compose.waitFor(hasText("avant") and hasSetTextAction()).performTextReplacement("après")
 
         compose.onNodeWithContentDescription("Back").performScrollTo().performClick()
         compose.onNodeWithText("Leave without saving?").assertExists()

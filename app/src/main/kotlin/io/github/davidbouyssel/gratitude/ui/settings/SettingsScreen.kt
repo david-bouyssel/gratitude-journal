@@ -38,7 +38,12 @@ fun SettingsRoute(services: AppServices, onOpenLabels: (LabelKind) -> Unit) {
     settings?.let { current ->
         SettingsScreen(
             settings = current,
-            onChange = { transform -> scope.launch { services.settings.update(transform) } },
+            onChange = { transform ->
+                scope.launch {
+                    services.settings.update(transform)
+                    services.reminders.reschedule()
+                }
+            },
             onOpenLabels = onOpenLabels,
         )
     }
@@ -74,6 +79,7 @@ fun SettingsScreen(
                 style = MaterialTheme.typography.headlineMedium,
                 modifier = Modifier.semantics { heading() },
             )
+            ReminderSection(settings, onChange)
             SettingsSection(stringResource(R.string.settings_lists)) {
                 SettingsRow(
                     stringResource(R.string.settings_recipients),

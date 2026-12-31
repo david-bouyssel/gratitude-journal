@@ -8,6 +8,11 @@
     <string name="tab_stats">Statistics</string>
     <string name="tab_settings">Settings</string>
 
+    <!-- Reminder notification -->
+    <string name="reminder_channel">Daily reminder</string>
+    <string name="reminder_title">A moment of gratitude</string>
+    <string name="reminder_text">Who or what would you like to thank today?</string>
+
     <!-- Startup problem -->
     <string name="locked_title">Your journal cannot be opened</string>
     <string name="locked_message">Its encryption key is no longer available on this phone. Nothing has been erased.</string>
@@ -16,7 +21,7 @@
     <string name="action_save">Save</string>
     <string name="action_cancel">Cancel</string>
     <string name="action_back">Back</string>
-    <string name="action_close">Close</string>
+    <string name="action_ok">OK</string>
 
     <!-- Writing a day -->
     <string name="day_title">What are you grateful for today?</string>
@@ -70,6 +75,14 @@
     </plurals>
 
     <!-- Settings -->
+    <string name="settings_reminder">Reminder</string>
+    <string name="settings_reminder_daily">Daily reminder</string>
+    <string name="settings_reminder_daily_summary">Only if you have not written anything that day</string>
+    <string name="settings_reminder_time">Time</string>
+    <!-- %1$s: time of day, such as 8:00 PM. The phone may delay the reminder to save battery. -->
+    <string name="settings_reminder_time_summary">Around %1$s, the phone may delay it a little</string>
+    <string name="settings_reminder_blocked">Notifications are blocked</string>
+    <string name="settings_reminder_blocked_summary">Tap to allow them in the phone settings</string>
     <string name="settings_appearance">Appearance</string>
     <string name="settings_theme">Theme</string>
     <string name="theme_system">Same as the phone</string>

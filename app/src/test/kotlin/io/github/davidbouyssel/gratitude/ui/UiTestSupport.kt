@@ -4,8 +4,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onRoot
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.room.Room
@@ -16,11 +19,14 @@ import io.github.davidbouyssel.gratitude.AppServices
 import io.github.davidbouyssel.gratitude.data.JournalAccess
 import io.github.davidbouyssel.gratitude.data.JournalDatabase
 import io.github.davidbouyssel.gratitude.data.JournalRepository
+import io.github.davidbouyssel.gratitude.reminder.AndroidReminderAlarms
+import io.github.davidbouyssel.gratitude.reminder.AndroidReminderNotifier
 import io.github.davidbouyssel.gratitude.settings.SettingsStore
 import io.github.davidbouyssel.gratitude.ui.theme.GratitudeTheme
 import org.junit.rules.ExternalResource
 import java.io.File
 import java.time.LocalDate
+import java.time.ZoneId
 import java.util.UUID
 
 /** Fixed date for every UI test: Friday 15 January 2027. */
@@ -43,12 +49,16 @@ fun ComposeContentTestRule.checkScreenshot(name: String, dark: Boolean = false, 
 }
 
 /** Database and settings answer from other threads: wait for the result to reach the screen. */
-fun ComposeContentTestRule.waitForText(text: String) = waitUntil(5_000) {
-    onAllNodes(hasText(text, substring = true)).fetchSemanticsNodes().isNotEmpty()
+fun ComposeContentTestRule.waitForText(text: String) = waitFor(hasText(text, substring = true))
+
+/** Waits until exactly what the test is about to touch is on screen. */
+fun ComposeContentTestRule.waitFor(matcher: SemanticsMatcher): SemanticsNodeInteraction {
+    waitUntil("$matcher", 10_000) { onAllNodes(matcher).fetchSemanticsNodes().isNotEmpty() }
+    return onAllNodes(matcher).onFirst()
 }
 
 /** Services on an in-memory, unencrypted database: SQLCipher only runs on a device. */
-class TestServices : ExternalResource() {
+class TestServices(private val journal: JournalAccess? = null) : ExternalResource() {
     private lateinit var database: JournalDatabase
     lateinit var repository: JournalRepository
         private set
@@ -63,11 +73,13 @@ class TestServices : ExternalResource() {
         repository = JournalRepository(database) { TestToday }
         val settingsFile = File(context.cacheDir, "${UUID.randomUUID()}.preferences_pb")
         services = AppServices(
-            journal = object : JournalAccess {
+            journal = journal ?: object : JournalAccess {
                 override suspend fun open() = repository
             },
             settings = SettingsStore(PreferenceDataStoreFactory.create { settingsFile }),
-            today = { TestToday },
+            alarms = AndroidReminderAlarms(context),
+            notifier = AndroidReminderNotifier(context),
+            now = { TestToday.atTime(12, 0).atZone(ZoneId.of("Europe/Paris")) },
         )
     }
 

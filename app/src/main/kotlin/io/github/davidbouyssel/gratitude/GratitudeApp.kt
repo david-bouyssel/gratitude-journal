@@ -4,6 +4,8 @@ import android.app.Application
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.preferencesDataStoreFile
 import io.github.davidbouyssel.gratitude.data.JournalStore
+import io.github.davidbouyssel.gratitude.reminder.AndroidReminderAlarms
+import io.github.davidbouyssel.gratitude.reminder.AndroidReminderNotifier
 import io.github.davidbouyssel.gratitude.settings.SettingsStore
 
 class GratitudeApp : Application() {
@@ -11,6 +13,8 @@ class GratitudeApp : Application() {
         AppServices(
             journal = JournalStore(this),
             settings = SettingsStore(PreferenceDataStoreFactory.create { preferencesDataStoreFile("settings") }),
+            alarms = AndroidReminderAlarms(this),
+            notifier = AndroidReminderNotifier(this),
         )
     }
 }

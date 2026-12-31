@@ -113,6 +113,10 @@ dependencies {
  * Adding one is a deliberate decision, never a side effect of a dependency.
  */
 val allowedPermissions = setOf(
+    // Daily reminder, asked only when the user turns it on.
+    "android.permission.POST_NOTIFICATIONS",
+    // Plans the reminder again after a restart, which clears every alarm.
+    "android.permission.RECEIVE_BOOT_COMPLETED",
     // Added by androidx.core, private to this app: protects its own broadcast receivers.
     "io.github.davidbouyssel.gratitude.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
 )

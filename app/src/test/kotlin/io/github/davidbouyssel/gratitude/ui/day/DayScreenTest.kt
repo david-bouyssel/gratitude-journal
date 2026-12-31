@@ -20,6 +20,7 @@ import io.github.davidbouyssel.gratitude.ui.PHONE
 import io.github.davidbouyssel.gratitude.ui.TestServices
 import io.github.davidbouyssel.gratitude.ui.TestToday
 import io.github.davidbouyssel.gratitude.ui.checkScreenshot
+import io.github.davidbouyssel.gratitude.ui.waitFor
 import io.github.davidbouyssel.gratitude.ui.waitForText
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -53,7 +54,7 @@ class DayScreenTest {
         compose.onNodeWithText("Save").assertIsNotEnabled()
 
         compose.onNodeWithText("To whom?").performClick()
-        compose.onNodeWithText("Friend").performClick()
+        compose.waitFor(hasText("Friend")).performClick()
         compose.onNode(hasText("Thank you for…") and hasSetTextAction()).performTextInput("le café partagé")
         compose.onNodeWithText("Save").performScrollTo().performClick()
         compose.waitForText("Saved")

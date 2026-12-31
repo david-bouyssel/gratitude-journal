@@ -1,5 +1,7 @@
 package io.github.davidbouyssel.gratitude.ui.settings
 
+import android.app.AlarmManager
+import android.app.Application
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
@@ -13,6 +15,8 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
+import androidx.core.content.getSystemService
+import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.davidbouyssel.gratitude.domain.BuiltInLabels
 import io.github.davidbouyssel.gratitude.domain.Label
@@ -23,6 +27,7 @@ import io.github.davidbouyssel.gratitude.ui.GratitudeRoot
 import io.github.davidbouyssel.gratitude.ui.PHONE
 import io.github.davidbouyssel.gratitude.ui.TestServices
 import io.github.davidbouyssel.gratitude.ui.checkScreenshot
+import io.github.davidbouyssel.gratitude.ui.waitFor
 import io.github.davidbouyssel.gratitude.ui.waitForText
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -30,6 +35,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
@@ -66,18 +72,27 @@ class SettingsScreenTest {
         val marie = runBlocking { test.repository.addLabel(LabelKind.RECIPIENT, "Marie") }
         openSettings()
         compose.onNodeWithText("Recipients").performClick()
-        compose.waitForText("Add an entry")
+        compose.waitForText("Spouse") // The list itself has arrived, not only the page title.
         compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Marie"))
         compose.onNodeWithContentDescription("Delete Marie").performClick()
         compose.waitUntil(5_000) { labels().none { it.id == marie.id } }
     }
 
     @Test
+    fun `turning the reminder on plans an alarm`() {
+        openSettings()
+        compose.onNodeWithText("Time").assertDoesNotExist()
+        compose.onNodeWithText("Daily reminder").performClick()
+        compose.waitForText("Around 8:00")
+        val alarms = shadowOf(ApplicationProvider.getApplicationContext<Application>().getSystemService<AlarmManager>())
+        compose.waitUntil(5_000) { alarms.scheduledAlarms.size == 1 }
+    }
+
+    @Test
     fun `turning off a category hides it`() {
         openSettings()
         compose.onNodeWithText("Categories").performClick()
-        compose.waitForText("Work")
-        compose.onNode(hasText("Work") and isToggleable()).performClick()
+        compose.waitFor(hasText("Work") and isToggleable()).performClick()
         compose.waitUntil(5_000) { labels().single { it.id == "category.work" }.hidden }
         compose.waitUntil(5_000) { compose.onAllNodes(hasText("Work") and isOff()).fetchSemanticsNodes().size == 1 }
     }
@@ -104,10 +119,10 @@ class SettingsScreenTest {
     )
 
     @Test
-    fun `settings light`() = compose.checkScreenshot("settings_light") { SettingsScreen(Settings()) }
+    fun `settings light`() = compose.checkScreenshot("settings_light") { SettingsScreen(Settings(reminderEnabled = true)) }
 
     @Test
-    fun `settings dark`() = compose.checkScreenshot("settings_dark", dark = true) { SettingsScreen(Settings()) }
+    fun `settings dark`() = compose.checkScreenshot("settings_dark", dark = true) { SettingsScreen(Settings(reminderEnabled = true)) }
 
     @Test
     fun `labels light`() = compose.checkScreenshot("labels_light") { LabelsScreen(LabelKind.RECIPIENT, lists) }

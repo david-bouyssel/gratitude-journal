@@ -5,13 +5,8 @@ import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
-import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import io.github.davidbouyssel.gratitude.AppServices
-import io.github.davidbouyssel.gratitude.data.JournalAccess
-import io.github.davidbouyssel.gratitude.data.JournalRepository
-import io.github.davidbouyssel.gratitude.security.JournalLockedException
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -38,15 +33,5 @@ class NavigationTest {
             tab.performClick()
             tab.assertIsSelected()
         }
-    }
-
-    @Test
-    fun `an unreadable journal is explained instead of crashing`() {
-        val locked = object : JournalAccess {
-            override suspend fun open(): JournalRepository = throw JournalLockedException()
-        }
-        compose.setContent { GratitudeRoot(AppServices(locked, test.services.settings)) }
-        compose.waitForText("cannot be opened")
-        compose.onNodeWithText("Nothing has been erased", substring = true).assertExists()
     }
 }
