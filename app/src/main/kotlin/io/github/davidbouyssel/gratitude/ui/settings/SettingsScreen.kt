@@ -37,6 +37,7 @@ fun SettingsRoute(
     onOpenLabels: (LabelKind) -> Unit,
     onOpenExport: () -> Unit,
     onOpenImport: () -> Unit,
+    onOpenReset: () -> Unit,
 ) {
     val settings by services.settings.settings.collectAsStateWithLifecycle(initialValue = null)
     val scope = rememberCoroutineScope()
@@ -52,6 +53,7 @@ fun SettingsRoute(
             onOpenLabels = onOpenLabels,
             onOpenExport = onOpenExport,
             onOpenImport = onOpenImport,
+            onOpenReset = onOpenReset,
         )
     }
 }
@@ -71,6 +73,7 @@ fun SettingsScreen(
     onOpenLabels: (LabelKind) -> Unit = {},
     onOpenExport: () -> Unit = {},
     onOpenImport: () -> Unit = {},
+    onOpenReset: () -> Unit = {},
 ) {
     var choosingTheme by rememberSaveable { mutableStateOf(false) }
 
@@ -114,6 +117,11 @@ fun SettingsScreen(
                     stringResource(R.string.settings_import),
                     stringResource(R.string.settings_import_summary),
                     onClick = onOpenImport,
+                )
+                SettingsRow(
+                    stringResource(R.string.settings_reset),
+                    stringResource(R.string.settings_reset_summary),
+                    onClick = onOpenReset,
                 )
             }
         }

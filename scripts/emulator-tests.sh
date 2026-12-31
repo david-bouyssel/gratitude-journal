@@ -16,4 +16,6 @@ for path in glob.glob("app/build/outputs/androidTest-results/connected/**/TEST-*
             print("\n".join((failure.text or "").splitlines()[:12]))
 print(f"\n{total} emulator tests ran")
 PY
+echo "== Restart and full erase"
+python3 scripts/device_checks.py || status=1
 exit $status

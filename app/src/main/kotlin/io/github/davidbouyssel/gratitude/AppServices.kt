@@ -15,6 +15,8 @@ class AppServices(
     val settings: SettingsStore,
     alarms: ReminderAlarms,
     notifier: ReminderNotifier,
+    /** Erases every trace of the app and closes it. Returns false when Android refuses. */
+    val eraseEverything: () -> Boolean,
     now: () -> ZonedDateTime = ZonedDateTime::now,
 ) {
     val today: () -> LocalDate = { now().toLocalDate() }

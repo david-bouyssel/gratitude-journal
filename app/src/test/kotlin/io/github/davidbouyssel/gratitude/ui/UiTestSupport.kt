@@ -64,6 +64,9 @@ class TestServices(private val journal: JournalAccess? = null) : ExternalResourc
         private set
     lateinit var services: AppServices
         private set
+    var eraseRequests = 0
+        private set
+    var eraseAccepted = true
 
     override fun before() {
         val context: android.content.Context = ApplicationProvider.getApplicationContext()
@@ -79,6 +82,7 @@ class TestServices(private val journal: JournalAccess? = null) : ExternalResourc
             settings = SettingsStore(PreferenceDataStoreFactory.create { settingsFile }),
             alarms = AndroidReminderAlarms(context),
             notifier = AndroidReminderNotifier(context),
+            eraseEverything = { eraseRequests++; eraseAccepted },
             now = { TestToday.atTime(12, 0).atZone(ZoneId.of("Europe/Paris")) },
         )
     }

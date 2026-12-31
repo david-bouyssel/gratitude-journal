@@ -33,6 +33,8 @@ Code, commentaires et messages de commit en anglais ; documentation en français
 ## Commandes
 - Installer le SDK sur une machine neuve : `scripts/setup-sdk.sh`
 - Tout vérifier : `scripts/check.sh` (skill `verifier`)
+- Tests sur émulateur (GitHub Actions) : `scripts/emulator-tests.sh`, dont `scripts/device_checks.py` pour le
+  redémarrage réel du téléphone et l’effacement complet
 
 ## Garde-fous automatiques
 - Permissions : liste blanche `allowedPermissions` dans `app/build.gradle.kts`, contrôlée sur le manifeste fusionné

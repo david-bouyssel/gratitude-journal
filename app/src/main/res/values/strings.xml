@@ -153,6 +153,18 @@
     <string name="import_error_newer">This file comes from a newer version of the app. Update the app, then try again.</string>
     <string name="import_error_read">The file could not be read.</string>
 
+    <string name="settings_reset">Erase everything</string>
+    <string name="settings_reset_summary">Start again with an empty app</string>
+
+    <!-- Erasing everything -->
+    <string name="reset_title">Erase everything</string>
+    <string name="reset_message">Your gratitudes, your lists and your settings will be erased from this phone for good. Files you have exported are not touched.</string>
+    <string name="reset_advice">To keep a copy, export your journal first.</string>
+    <string name="reset_closing">The app will close. Open it again to start afresh.</string>
+    <string name="reset_understood">I understand that nothing can be recovered</string>
+    <string name="reset_button">Erase everything now</string>
+    <string name="reset_failed">Android refused to erase the data. You can do it from the phone settings, in the storage page of this app.</string>
+
     <!-- Editing the recipients and categories -->
     <string name="labels_help">Turn off the entries you do not need. Those you added can be renamed, and deleted as long as they have never been used.</string>
     <string name="labels_add">Add an entry</string>

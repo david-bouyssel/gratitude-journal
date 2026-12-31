@@ -39,6 +39,7 @@ import io.github.davidbouyssel.gratitude.ui.calendar.CalendarRoute
 import io.github.davidbouyssel.gratitude.ui.common.rememberToday
 import io.github.davidbouyssel.gratitude.ui.day.DayRoute
 import io.github.davidbouyssel.gratitude.ui.settings.LabelsRoute
+import io.github.davidbouyssel.gratitude.ui.settings.ResetScreen
 import io.github.davidbouyssel.gratitude.ui.settings.SettingsRoute
 import io.github.davidbouyssel.gratitude.ui.stats.StatsRoute
 import kotlinx.coroutines.launch
@@ -109,6 +110,7 @@ fun MainNavigation(services: AppServices, repository: JournalRepository) {
                     onOpenLabels = { navController.navigate("labels/$it") },
                     onOpenExport = { navController.navigate("export") },
                     onOpenImport = { navController.navigate("import") },
+                    onOpenReset = { navController.navigate("reset") },
                 )
             }
             composable("export") {
@@ -116,6 +118,9 @@ fun MainNavigation(services: AppServices, repository: JournalRepository) {
             }
             composable("import") {
                 ImportRoute(repository, services.today, onImported = onSaved, onBack = { navController.popBackStack() })
+            }
+            composable("reset") {
+                ResetScreen(services.eraseEverything, onBack = { navController.popBackStack() })
             }
             composable("labels/{kind}") { backStackEntry ->
                 val kind = LabelKind.valueOf(checkNotNull(backStackEntry.arguments?.getString("kind")))
