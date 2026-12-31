@@ -15,5 +15,4 @@ description: Compiler et tester l'appli Gratitude avant un commit, ou diagnostiq
 
 ## Ce qui ne se teste pas dans une session cloud
 Il n'y a pas de virtualisation (`/dev/kvm`), donc pas d'émulateur. Les tests de `app/src/androidTest`
-(chiffrement réel, Keystore) tournent sur GitHub Actions. Les compiler ici suffit avant de pousser :
-`./gradlew :app:assembleDebugAndroidTest`.
+(chiffrement réel, Keystore) tournent sur GitHub Actions. `scripts/check.sh` les compile sans les exécuter.
