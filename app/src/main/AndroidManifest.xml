@@ -3,6 +3,7 @@
 
     <!-- Privacy: this app never touches the network and its data never leaves the device on its own. -->
     <application
+        android:name=".GratitudeApp"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/full_backup_content"

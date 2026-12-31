@@ -1,1 +1,2 @@
-# Project-specific R8 rules.
+# SQLCipher's native code looks these classes up by name.
+-keep class net.zetetic.database.** { *; }
