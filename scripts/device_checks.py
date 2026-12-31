@@ -59,24 +59,28 @@ def tap(label, scroll=False, attempts=20):
     raise SystemExit(f"FAILED: '{label}' is not on screen. Found: {texts}")
 
 
-def wait_until(description, condition, timeout=90):
+def wait_until(description, condition, timeout=90, details=lambda: ""):
     end = time.time() + timeout
     while time.time() < end:
         if condition():
             print(f"OK: {description}")
             return
         time.sleep(2)
-    raise SystemExit(f"FAILED: {description}")
+    raise SystemExit(f"FAILED: {description} {details()}")
 
 
 def files():
     return adb("shell", "run-as", APP, "find", ".", "-type", "f", check=False)
 
 
+def planned_alarms():
+    # Only the pending list: dumpsys also keeps past alarms, in statistics and in a history of removed ones.
+    pending = re.split(r"(?i)removal history|alarm stats", adb("shell", "dumpsys", "alarm"))[0]
+    return [line.strip() for line in pending.splitlines() if ALARM in line and "tag=" in line]
+
+
 def alarm_planned():
-    # Only the pending list: dumpsys also keeps statistics about past alarms.
-    dump = adb("shell", "dumpsys", "alarm")
-    return any(ALARM in line and "tag=" in line for line in dump.split("Alarm Stats")[0].splitlines())
+    return bool(planned_alarms())
 
 
 def boot_finished():
@@ -140,7 +144,7 @@ def main():
     tap("I understand that nothing can be recovered", scroll=True)
     tap("Erase everything now", scroll=True)
     wait_until("erasing leaves no journal, key or settings", lambda: not re.search(r"journal|settings", files()))
-    wait_until("erasing cancels the reminder", lambda: not alarm_planned())
+    wait_until("erasing cancels the reminder", lambda: not alarm_planned(), details=planned_alarms)
     wait_until("the app has closed", lambda: not adb("shell", "pidof", APP, check=False).strip())
 
     start_app()
