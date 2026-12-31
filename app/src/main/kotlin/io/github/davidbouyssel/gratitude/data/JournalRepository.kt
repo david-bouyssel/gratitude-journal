@@ -6,6 +6,7 @@ import io.github.davidbouyssel.gratitude.domain.Gratitude
 import io.github.davidbouyssel.gratitude.domain.GratitudeDraft
 import io.github.davidbouyssel.gratitude.domain.JournalRules
 import io.github.davidbouyssel.gratitude.domain.JournalRules.DayCheck
+import io.github.davidbouyssel.gratitude.domain.JournalSnapshot
 import io.github.davidbouyssel.gratitude.domain.Label
 import io.github.davidbouyssel.gratitude.domain.LabelKind
 import io.github.davidbouyssel.gratitude.domain.LabelRules
@@ -76,6 +77,11 @@ class JournalRepository(
 
     /** @return false when the label is built-in or already used: it can only be hidden. */
     suspend fun deleteLabel(id: String): Boolean = dao.deleteUnusedCustom(id) > 0
+
+    suspend fun snapshot(): JournalSnapshot = database.withTransaction {
+        ensureBuiltInLabels()
+        JournalSnapshot(dao.allLabels().map { it.toDomain() }, dao.allGratitudes().map { it.toDomain() })
+    }
 
     /** Also adds the labels introduced by a newer version of the app. */
     private suspend fun ensureBuiltInLabels() = dao.insertLabels(BuiltInLabels.all.map { it.toEntity() })

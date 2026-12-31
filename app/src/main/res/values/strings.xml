@@ -96,6 +96,28 @@
     <string name="settings_categories">Categories</string>
     <string name="settings_categories_summary">The subjects of your gratitudes</string>
 
+    <string name="settings_data">Data</string>
+    <string name="settings_export">Export</string>
+    <string name="settings_export_summary">Save a copy of your journal in a file</string>
+
+    <!-- Export -->
+    <string name="export_title">Export the journal</string>
+    <string name="export_intro">Your journal only exists on this phone. If you lose the phone or uninstall the app, this file is the only way to get it back.</string>
+    <string name="export_protect">Protect with a password</string>
+    <string name="export_unprotected_warning">Without a password, anyone who gets the file can read your journal.</string>
+    <string name="export_password_warning">Keep this password safe: without it, nobody can open the file, not even you.</string>
+    <string name="export_password">Password</string>
+    <string name="export_password_again">Same password again</string>
+    <!-- %1$d: minimum number of characters -->
+    <string name="export_password_short">At least %1$d characters</string>
+    <string name="export_password_mismatch">The two passwords are different</string>
+    <string name="export_button">Choose where to save</string>
+    <plurals name="export_done">
+        <item quantity="one">%d gratitude exported</item>
+        <item quantity="other">%d gratitudes exported</item>
+    </plurals>
+    <string name="export_failed">The file could not be written. Try another place.</string>
+
     <!-- Editing the recipients and categories -->
     <string name="labels_help">Turn off the entries you do not need. Those you added can be renamed, and deleted as long as they have never been used.</string>
     <string name="labels_add">Add an entry</string>

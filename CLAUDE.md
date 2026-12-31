@@ -38,3 +38,9 @@ Code, commentaires et messages de commit en anglais ; documentation en français
 - Permissions : liste blanche `allowedPermissions` dans `app/build.gradle.kts`, contrôlée sur le manifeste fusionné
   (debug et release). N'y ajouter une permission qu'avec une raison écrite et l'accord du propriétaire.
 - `PrivacyTest` : sauvegarde et transfert d'appareil désactivés.
+
+## Format d'export
+- JSON lisible (`BackupFile`) ou enveloppe chiffrée (`EncryptedBackupFile` : PBKDF2-HMAC-SHA256, 600 000 tours,
+  puis AES-256-GCM). Il contient les gratitudes et les listes, jamais les réglages.
+- Les anciens fichiers doivent rester lisibles : on ajoute des champs, on n'en renomme ni n'en supprime aucun.
+- Le mot de passe n'est jamais enregistré ; il ne reste en mémoire que le temps de l'export ou de l'import.

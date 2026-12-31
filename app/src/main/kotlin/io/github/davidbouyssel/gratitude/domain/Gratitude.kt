@@ -56,3 +56,6 @@ object JournalRules {
         else -> null
     }
 }
+
+/** The whole journal at one point in time. */
+data class JournalSnapshot(val labels: List<Label>, val gratitudes: List<Gratitude>)

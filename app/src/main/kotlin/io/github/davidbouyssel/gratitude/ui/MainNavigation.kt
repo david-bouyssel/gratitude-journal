@@ -33,6 +33,7 @@ import io.github.davidbouyssel.gratitude.AppServices
 import io.github.davidbouyssel.gratitude.R
 import io.github.davidbouyssel.gratitude.data.JournalRepository
 import io.github.davidbouyssel.gratitude.domain.LabelKind
+import io.github.davidbouyssel.gratitude.ui.backup.ExportRoute
 import io.github.davidbouyssel.gratitude.ui.calendar.CalendarRoute
 import io.github.davidbouyssel.gratitude.ui.common.rememberToday
 import io.github.davidbouyssel.gratitude.ui.day.DayRoute
@@ -102,7 +103,14 @@ fun MainNavigation(services: AppServices, repository: JournalRepository) {
             }
             composable(Tab.STATS.route) { StatsRoute(repository, rememberToday(services.today)) }
             composable(Tab.SETTINGS.route) {
-                SettingsRoute(services, onOpenLabels = { navController.navigate("labels/$it") })
+                SettingsRoute(
+                    services,
+                    onOpenLabels = { navController.navigate("labels/$it") },
+                    onOpenExport = { navController.navigate("export") },
+                )
+            }
+            composable("export") {
+                ExportRoute(repository, services.today, onBack = { navController.popBackStack() })
             }
             composable("labels/{kind}") { backStackEntry ->
                 val kind = LabelKind.valueOf(checkNotNull(backStackEntry.arguments?.getString("kind")))
