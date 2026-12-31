@@ -39,6 +39,22 @@ class AndroidRemindersTest {
     }
 
     @Test
+    fun `the follow-up is a separate alarm that remembers its day`() {
+        val alarms = AndroidReminderAlarms(app)
+        val at = ZonedDateTime.now().plusHours(1)
+        alarms.scheduleDaily(at.plusDays(1))
+        alarms.scheduleFollowUp(at, at.toLocalDate().minusDays(1))
+        alarms.scheduleFollowUp(at, at.toLocalDate())
+        val scheduled = shadowOf(alarmManager).scheduledAlarms
+        assertEquals(2, scheduled.size)
+        val intent = shadowOf(scheduled.minBy { it.triggerAtMs }.operation).savedIntent
+        assertEquals(at.toLocalDate().toEpochDay(), intent.getLongExtra(ReminderReceiver.EXTRA_DAY, 0))
+
+        alarms.cancelFollowUp()
+        assertEquals(1, shadowOf(alarmManager).scheduledAlarms.size)
+    }
+
+    @Test
     fun `the notification opens the app and says nothing private`() {
         AndroidReminderNotifier(app).show()
         val notification = shadowOf(app.getSystemService<NotificationManager>()).allNotifications.single()

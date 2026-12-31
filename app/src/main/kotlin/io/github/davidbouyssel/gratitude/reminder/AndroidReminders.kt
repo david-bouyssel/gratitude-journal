@@ -15,21 +15,31 @@ import io.github.davidbouyssel.gratitude.R
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import java.time.LocalDate
 import java.time.ZonedDateTime
 
 /** Inexact alarms: no special permission, but the phone may group them to save battery. */
 class AndroidReminderAlarms(private val context: Context) : ReminderAlarms {
     private val alarmManager = checkNotNull(context.getSystemService<AlarmManager>())
 
-    override fun scheduleDaily(at: ZonedDateTime) =
-        alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at.toInstant().toEpochMilli(), dailyIntent())
+    override fun scheduleDaily(at: ZonedDateTime) = schedule(at, intent(ReminderReceiver.DAILY))
 
-    override fun cancelDaily() = alarmManager.cancel(dailyIntent())
+    override fun cancelDaily() = alarmManager.cancel(intent(ReminderReceiver.DAILY))
 
-    private fun dailyIntent(): PendingIntent = PendingIntent.getBroadcast(
+    override fun scheduleFollowUp(at: ZonedDateTime, day: LocalDate) =
+        schedule(at, intent(ReminderReceiver.FOLLOW_UP, day))
+
+    override fun cancelFollowUp() = alarmManager.cancel(intent(ReminderReceiver.FOLLOW_UP))
+
+    private fun schedule(at: ZonedDateTime, intent: PendingIntent) =
+        alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at.toInstant().toEpochMilli(), intent)
+
+    private fun intent(action: String, day: LocalDate? = null): PendingIntent = PendingIntent.getBroadcast(
         context,
         0,
-        Intent(context, ReminderReceiver::class.java).setAction(ReminderReceiver.DAILY),
+        Intent(context, ReminderReceiver::class.java).setAction(action).apply {
+            if (day != null) putExtra(ReminderReceiver.EXTRA_DAY, day.toEpochDay())
+        },
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
     )
 }
@@ -59,6 +69,8 @@ class AndroidReminderNotifier(private val context: Context) : ReminderNotifier {
         manager.notify(NOTIFICATION_ID, notification) // Ignored by Android when notifications are blocked.
     }
 
+    override fun dismiss() = manager.cancel(NOTIFICATION_ID)
+
     companion object {
         const val CHANNEL = "daily_reminder"
         const val NOTIFICATION_ID = 1
@@ -67,11 +79,19 @@ class AndroidReminderNotifier(private val context: Context) : ReminderNotifier {
 
 class ReminderReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        if (intent.action == DAILY) runInBackground(context) { onDailyAlarm() }
+        when (intent.action) {
+            DAILY -> runInBackground(context) { onDailyAlarm() }
+            FOLLOW_UP -> {
+                val day = LocalDate.ofEpochDay(intent.getLongExtra(EXTRA_DAY, 0))
+                runInBackground(context) { onFollowUpAlarm(day) }
+            }
+        }
     }
 
     companion object {
         const val DAILY = "io.github.davidbouyssel.gratitude.DAILY_REMINDER"
+        const val FOLLOW_UP = "io.github.davidbouyssel.gratitude.FOLLOW_UP_REMINDER"
+        const val EXTRA_DAY = "day"
     }
 }
 

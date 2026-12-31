@@ -81,6 +81,8 @@
     <string name="settings_reminder_time">Time</string>
     <!-- %1$s: time of day, such as 8:00 PM. The phone may delay the reminder to save battery. -->
     <string name="settings_reminder_time_summary">Around %1$s, the phone may delay it a little</string>
+    <string name="settings_follow_up">Second reminder</string>
+    <string name="settings_follow_up_summary">One hour later, only once, if you still have not written</string>
     <string name="settings_reminder_blocked">Notifications are blocked</string>
     <string name="settings_reminder_blocked_summary">Tap to allow them in the phone settings</string>
     <string name="settings_appearance">Appearance</string>

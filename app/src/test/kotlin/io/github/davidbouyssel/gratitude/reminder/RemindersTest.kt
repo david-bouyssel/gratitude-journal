@@ -2,6 +2,7 @@ package io.github.davidbouyssel.gratitude.reminder
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import io.github.davidbouyssel.gratitude.settings.SettingsStore
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
@@ -16,6 +17,7 @@ import java.time.LocalTime
 import java.time.ZoneId
 import java.time.ZonedDateTime
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class RemindersTest {
     @get:Rule
     val folder = TemporaryFolder()
@@ -28,10 +30,14 @@ class RemindersTest {
         var daily: ZonedDateTime? = null
         override fun scheduleDaily(at: ZonedDateTime) { daily = at }
         override fun cancelDaily() { daily = null }
+        var followUp: Pair<ZonedDateTime, LocalDate>? = null
+        override fun scheduleFollowUp(at: ZonedDateTime, day: LocalDate) { followUp = at to day }
+        override fun cancelFollowUp() { followUp = null }
     }
     private val notifier = object : ReminderNotifier {
         var shown = 0
         override fun show() { shown++ }
+        override fun dismiss() { shown = 0 }
     }
     private val settings by lazy {
         SettingsStore(PreferenceDataStoreFactory.create(scope = scope.backgroundScope) { File(folder.root, "s.preferences_pb") })
@@ -83,6 +89,70 @@ class RemindersTest {
         reminders.onDailyAlarm()
         assertEquals(0, notifier.shown)
         assertNull(alarms.daily)
+    }
+
+    @Test
+    fun `an ignored reminder comes back once, one hour later`() = scope.runTest {
+        enable()
+        now = now.withHour(20).withMinute(4)
+        reminders.onDailyAlarm()
+        assertEquals(now.plusHours(1) to now.toLocalDate(), alarms.followUp)
+
+        alarms.followUp = null // Fired.
+        now = now.plusHours(1)
+        reminders.onFollowUpAlarm(now.toLocalDate())
+        assertEquals(2, notifier.shown)
+        assertNull(alarms.followUp)
+    }
+
+    @Test
+    fun `writing after the reminder cancels the follow-up and clears the notification`() = scope.runTest {
+        enable()
+        now = now.withHour(20)
+        reminders.onDailyAlarm()
+        reminders.onJournalSaved() // A past day was edited: today is still empty.
+        assertEquals(1, notifier.shown)
+
+        written += now.toLocalDate()
+        reminders.onJournalSaved()
+        assertNull(alarms.followUp)
+        assertEquals(0, notifier.shown)
+    }
+
+    @Test
+    fun `no follow-up when turned off, on a written day or on the next day`() = scope.runTest {
+        enable()
+        val day = now.toLocalDate()
+        now = now.withHour(21)
+        written += day
+        reminders.onFollowUpAlarm(day)
+        written.clear()
+        reminders.onFollowUpAlarm(day.minusDays(1))
+        settings.update { it.copy(followUpEnabled = false) }
+        reminders.onFollowUpAlarm(day)
+        reminders.onDailyAlarm()
+        assertEquals(1, notifier.shown) // The daily one only.
+        assertNull(alarms.followUp)
+    }
+
+    @Test
+    fun `a late evening reminder has no follow-up after midnight`() = scope.runTest {
+        enable(LocalTime.of(23, 30))
+        now = now.withHour(23).withMinute(30)
+        reminders.onDailyAlarm()
+        assertEquals(1, notifier.shown)
+        assertNull(alarms.followUp)
+    }
+
+    @Test
+    fun `turning the follow-up off cancels the one already planned`() = scope.runTest {
+        enable()
+        now = now.withHour(20)
+        reminders.onDailyAlarm()
+        settings.update { it.copy(followUpEnabled = false) }
+        reminders.reschedule()
+        assertNull(alarms.followUp)
+        assertEquals(16, alarms.daily?.dayOfMonth)
     }
 
     @Test

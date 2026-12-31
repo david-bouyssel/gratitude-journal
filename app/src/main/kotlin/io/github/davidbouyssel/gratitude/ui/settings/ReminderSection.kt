@@ -61,6 +61,12 @@ fun ReminderSection(settings: Settings, onChange: ((Settings) -> Settings) -> Un
                 stringResource(R.string.settings_reminder_time),
                 stringResource(R.string.settings_reminder_time_summary, settings.reminderTime.shortFormat()),
             ) { choosingTime = true }
+            SettingsSwitch(
+                title = stringResource(R.string.settings_follow_up),
+                summary = stringResource(R.string.settings_follow_up_summary),
+                checked = settings.followUpEnabled,
+                onChange = { enabled -> onChange { it.copy(followUpEnabled = enabled) } },
+            )
             if (!allowed) {
                 SettingsRow(
                     stringResource(R.string.settings_reminder_blocked),

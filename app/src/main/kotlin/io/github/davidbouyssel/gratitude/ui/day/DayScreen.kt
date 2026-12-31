@@ -57,11 +57,18 @@ import java.time.LocalDate
 
 /** @param onBack null on the "Today" tab, which has nowhere to go back to. */
 @Composable
-fun DayRoute(repository: JournalRepository, date: LocalDate, isToday: Boolean, onBack: (() -> Unit)? = null) {
+fun DayRoute(
+    repository: JournalRepository,
+    date: LocalDate,
+    isToday: Boolean,
+    onSaved: () -> Unit = {},
+    onBack: (() -> Unit)? = null,
+) {
     val viewModel = viewModel(key = "day-$date") { DayViewModel(repository, date) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     var askDiscard by rememberSaveable { mutableStateOf(false) }
 
+    LaunchedEffect(state.justSaved) { if (state.justSaved) onSaved() }
     if (onBack != null) {
         BackHandler(enabled = state.dirty) { askDiscard = true }
         if (askDiscard) {

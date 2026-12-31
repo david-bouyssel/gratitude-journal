@@ -16,6 +16,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
@@ -38,6 +39,7 @@ import io.github.davidbouyssel.gratitude.ui.day.DayRoute
 import io.github.davidbouyssel.gratitude.ui.settings.LabelsRoute
 import io.github.davidbouyssel.gratitude.ui.settings.SettingsRoute
 import io.github.davidbouyssel.gratitude.ui.stats.StatsRoute
+import kotlinx.coroutines.launch
 import java.time.LocalDate
 
 enum class Tab(val route: String, @StringRes val label: Int) {
@@ -59,6 +61,8 @@ private fun Tab.icon(): ImageVector = when (this) {
 fun MainNavigation(services: AppServices, repository: JournalRepository) {
     val navController = rememberNavController()
     val entry by navController.currentBackStackEntryAsState()
+    val scope = rememberCoroutineScope()
+    val onSaved: () -> Unit = { scope.launch { services.reminders.onJournalSaved() } }
     val currentTab = Tab.entries.find { it.route == entry?.destination?.route }
 
     Scaffold(
@@ -81,7 +85,7 @@ fun MainNavigation(services: AppServices, repository: JournalRepository) {
             modifier = Modifier.padding(padding).consumeWindowInsets(padding),
         ) {
             composable(Tab.TODAY.route) {
-                DayRoute(repository, rememberToday(services.today), isToday = true)
+                DayRoute(repository, rememberToday(services.today), isToday = true, onSaved)
             }
             composable(Tab.CALENDAR.route) {
                 CalendarRoute(repository, rememberToday(services.today)) { navController.navigate("day/${it.toEpochDay()}") }
@@ -92,6 +96,7 @@ fun MainNavigation(services: AppServices, repository: JournalRepository) {
                     repository,
                     date,
                     isToday = date == rememberToday(services.today),
+                    onSaved = onSaved,
                     onBack = { navController.popBackStack() },
                 )
             }
