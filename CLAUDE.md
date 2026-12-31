@@ -33,3 +33,8 @@ Code, commentaires et messages de commit en anglais ; documentation en français
 ## Commandes
 - Installer le SDK sur une machine neuve : `scripts/setup-sdk.sh`
 - Tout vérifier : `scripts/check.sh` (skill `verifier`)
+
+## Garde-fous automatiques
+- Permissions : liste blanche `allowedPermissions` dans `app/build.gradle.kts`, contrôlée sur le manifeste fusionné
+  (debug et release). N'y ajouter une permission qu'avec une raison écrite et l'accord du propriétaire.
+- `PrivacyTest` : sauvegarde et transfert d'appareil désactivés.

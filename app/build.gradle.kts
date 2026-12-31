@@ -1,3 +1,5 @@
+import com.android.build.api.artifact.SingleArtifact
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -35,6 +37,10 @@ android {
         compose = true
     }
 
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+    }
+
     lint {
         warningsAsErrors = false
         abortOnError = true
@@ -51,9 +57,52 @@ dependencies {
     debugImplementation(libs.compose.ui.tooling)
 
     testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.test.core)
+    testImplementation(libs.androidx.test.ext.junit)
 
     androidTestImplementation(platform(libs.compose.bom))
     androidTestImplementation(libs.androidx.test.ext.junit)
     androidTestImplementation(libs.androidx.test.runner)
     androidTestImplementation(libs.compose.ui.test.junit4)
+}
+
+/**
+ * Privacy gate: the merged manifest (ours plus every library's) may only contain these permissions.
+ * Adding one is a deliberate decision, never a side effect of a dependency.
+ */
+val allowedPermissions = setOf(
+    // Added by androidx.core, private to this app: protects its own broadcast receivers.
+    "io.github.davidbouyssel.gratitude.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+)
+
+abstract class VerifyPermissionsTask : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val manifest: RegularFileProperty
+
+    @get:Input
+    abstract val allowed: SetProperty<String>
+
+    @get:OutputFile
+    abstract val report: RegularFileProperty
+
+    @TaskAction
+    fun verify() {
+        val declared = Regex("<uses-permission[^>]*android:name=\"([^\"]+)\"")
+            .findAll(manifest.get().asFile.readText()).map { it.groupValues[1] }.toSortedSet()
+        val unexpected = declared - allowed.get()
+        if (unexpected.isNotEmpty()) throw GradleException("Unexpected permissions in the merged manifest: $unexpected")
+        report.get().asFile.writeText(declared.joinToString("\n"))
+    }
+}
+
+androidComponents.onVariants { variant ->
+    val name = variant.name.replaceFirstChar { it.uppercase() }
+    val verify = tasks.register<VerifyPermissionsTask>("verify${name}Permissions") {
+        manifest = variant.artifacts.get(SingleArtifact.MERGED_MANIFEST)
+        allowed = allowedPermissions
+        report = layout.buildDirectory.file("reports/permissions-${variant.name}.txt")
+    }
+    tasks.named("check") { dependsOn(verify) }
 }
