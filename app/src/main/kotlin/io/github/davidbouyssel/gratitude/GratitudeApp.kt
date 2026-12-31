@@ -8,6 +8,7 @@ import androidx.datastore.preferences.preferencesDataStoreFile
 import io.github.davidbouyssel.gratitude.data.JournalStore
 import io.github.davidbouyssel.gratitude.reminder.AndroidReminderAlarms
 import io.github.davidbouyssel.gratitude.reminder.AndroidReminderNotifier
+import io.github.davidbouyssel.gratitude.security.PhoneAuthenticator
 import io.github.davidbouyssel.gratitude.settings.SettingsStore
 
 class GratitudeApp : Application() {
@@ -19,6 +20,7 @@ class GratitudeApp : Application() {
             notifier = AndroidReminderNotifier(this),
             // Android itself removes the database, the Keystore key, the settings and the alarms.
             eraseEverything = { checkNotNull(getSystemService<ActivityManager>()).clearApplicationUserData() },
+            authenticator = PhoneAuthenticator(this),
         )
     }
 }

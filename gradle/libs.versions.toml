@@ -6,6 +6,7 @@ room = "2.8.5"
 coroutines = "1.11.0"
 sqlcipher = "4.22.0"
 datastore = "1.3.0"
+biometric = "1.4.0"
 serialization = "1.13.0"
 appcompat = "1.8.0"
 lifecycle = "2.11.1"
@@ -43,6 +44,7 @@ room-ktx = { module = "androidx.room:room-ktx", version.ref = "room" }
 room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
 datastore-preferences = { module = "androidx.datastore:datastore-preferences", version.ref = "datastore" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
+androidx-biometric = { module = "androidx.biometric:biometric", version.ref = "biometric" }
 sqlcipher = { module = "net.zetetic:sqlcipher-android", version.ref = "sqlcipher" }
 sqlite = { module = "androidx.sqlite:sqlite", version.ref = "sqlite" }
 coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }

@@ -1,5 +1,6 @@
 package io.github.davidbouyssel.gratitude.ui.settings
 
+import androidx.activity.compose.LocalActivity
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -41,9 +42,20 @@ fun SettingsRoute(
 ) {
     val settings by services.settings.settings.collectAsStateWithLifecycle(initialValue = null)
     val scope = rememberCoroutineScope()
+    val activity = LocalActivity.current
     settings?.let { current ->
         SettingsScreen(
             settings = current,
+            canLock = services.authenticator.isAvailable(),
+            onLockChange = { enabled ->
+                // Turning the lock off also takes proof, or it would protect nothing.
+                if (activity != null) {
+                    services.authenticator.authenticate(activity) {
+                        services.lock.unlock()
+                        scope.launch { services.settings.update { it.copy(lockEnabled = enabled) } }
+                    }
+                }
+            },
             onChange = { transform ->
                 scope.launch {
                     services.settings.update(transform)
@@ -69,6 +81,8 @@ private val ThemeChoice.label: Int
 @Composable
 fun SettingsScreen(
     settings: Settings,
+    canLock: Boolean = true,
+    onLockChange: (Boolean) -> Unit = {},
     onChange: ((Settings) -> Settings) -> Unit = {},
     onOpenLabels: (LabelKind) -> Unit = {},
     onOpenExport: () -> Unit = {},
@@ -106,6 +120,17 @@ fun SettingsScreen(
                 SettingsRow(stringResource(R.string.settings_theme), stringResource(settings.theme.label)) {
                     choosingTheme = true
                 }
+            }
+            SettingsSection(stringResource(R.string.settings_privacy)) {
+                SettingsSwitch(
+                    title = stringResource(R.string.settings_lock),
+                    summary = stringResource(
+                        if (canLock) R.string.settings_lock_summary else R.string.settings_lock_unavailable,
+                    ),
+                    checked = settings.lockEnabled,
+                    enabled = canLock,
+                    onChange = onLockChange,
+                )
             }
             SettingsSection(stringResource(R.string.settings_data)) {
                 SettingsRow(

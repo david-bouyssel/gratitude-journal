@@ -1,5 +1,6 @@
 package io.github.davidbouyssel.gratitude.ui
 
+import android.os.Build
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Arrangement
@@ -18,6 +19,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -25,6 +27,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.davidbouyssel.gratitude.AppServices
 import io.github.davidbouyssel.gratitude.R
@@ -46,6 +50,10 @@ fun GratitudeRoot(services: AppServices) {
     val current = settings ?: return // Stay on the window background until the theme is known.
     val dark = current.theme.isDark()
     SystemBarIcons(dark)
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { services.lock.onBackground() }
+    LifecycleEventEffect(Lifecycle.Event.ON_START) { services.lock.onForeground() }
+    HideFromRecentApps(current.lockEnabled)
+    val screens = rememberSaveableStateHolder()
 
     GratitudeTheme(dark) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
@@ -56,10 +64,14 @@ fun GratitudeRoot(services: AppServices) {
                     JournalState.Unreadable
                 }
             }
-            when (val state = journal) {
-                JournalState.Opening -> Unit
-                JournalState.Unreadable -> UnreadableJournal(services.eraseEverything)
-                is JournalState.Ready -> MainNavigation(services, state.repository)
+            val state = journal
+            when {
+                current.lockEnabled && services.lock.locked -> LockScreen(services)
+                state == JournalState.Unreadable -> UnreadableJournal(services.eraseEverything)
+                // Kept aside while locked: the user finds the same screen and the same unsaved text again.
+                state is JournalState.Ready -> screens.SaveableStateProvider("main") {
+                    MainNavigation(services, state.repository)
+                }
             }
         }
     }
@@ -74,6 +86,15 @@ private fun SystemBarIcons(dark: Boolean) {
             isAppearanceLightStatusBars = !dark
             isAppearanceLightNavigationBars = !dark
         }
+    }
+}
+
+/** With the lock on, the list of recent apps must not show the last page. Screenshots stay possible. */
+@Composable
+private fun HideFromRecentApps(hide: Boolean) {
+    val activity = LocalActivity.current ?: return
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        LaunchedEffect(hide) { activity.setRecentsScreenshotEnabled(!hide) }
     }
 }
 

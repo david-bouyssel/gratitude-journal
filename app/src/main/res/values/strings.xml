@@ -13,6 +13,11 @@
     <string name="reminder_title">A moment of gratitude</string>
     <string name="reminder_text">Who or what would you like to thank today?</string>
 
+    <!-- Locked app -->
+    <string name="lock_title">Your journal is locked</string>
+    <string name="lock_unlock">Unlock</string>
+    <string name="lock_prompt">Confirm it is you</string>
+
     <!-- Startup problem -->
     <string name="locked_title">Your journal cannot be opened</string>
     <string name="locked_message">Its encryption key is no longer available on this phone. Nothing has been erased.</string>
@@ -96,6 +101,10 @@
     <string name="settings_categories">Categories</string>
     <string name="settings_categories_summary">The subjects of your gratitudes</string>
 
+    <string name="settings_privacy">Privacy</string>
+    <string name="settings_lock">Lock the app</string>
+    <string name="settings_lock_summary">Ask for your fingerprint, face or phone code when opening</string>
+    <string name="settings_lock_unavailable">Set up a screen lock on this phone first</string>
     <string name="settings_data">Data</string>
     <string name="settings_export">Export</string>
     <string name="settings_export_summary">Save a copy of your journal in a file</string>

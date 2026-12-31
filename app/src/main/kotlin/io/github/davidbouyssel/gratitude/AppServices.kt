@@ -4,6 +4,8 @@ import io.github.davidbouyssel.gratitude.data.JournalAccess
 import io.github.davidbouyssel.gratitude.reminder.ReminderAlarms
 import io.github.davidbouyssel.gratitude.reminder.ReminderNotifier
 import io.github.davidbouyssel.gratitude.reminder.Reminders
+import io.github.davidbouyssel.gratitude.security.AppLock
+import io.github.davidbouyssel.gratitude.security.Authenticator
 import io.github.davidbouyssel.gratitude.security.JournalLockedException
 import io.github.davidbouyssel.gratitude.settings.SettingsStore
 import java.time.LocalDate
@@ -17,6 +19,8 @@ class AppServices(
     notifier: ReminderNotifier,
     /** Erases every trace of the app and closes it. Returns false when Android refuses. */
     val eraseEverything: () -> Boolean,
+    val authenticator: Authenticator,
+    val lock: AppLock = AppLock(),
     now: () -> ZonedDateTime = ZonedDateTime::now,
 ) {
     val today: () -> LocalDate = { now().toLocalDate() }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks that a test inside the app cannot do: a real phone restart, then a real full erase.
+"""Checks that a test inside the app cannot do: phone restart, lock with the phone code, full erase.
 
 Drives the debug app through adb on an emulator set to English. Exits non-zero on failure.
 """
@@ -81,6 +81,37 @@ def start_app():
     adb("shell", "am", "start", "-W", "-n", f"{APP}/.MainActivity")
 
 
+QUESTION = "What are you grateful for today?"
+PIN = "2468"
+
+
+def type_pin():
+    time.sleep(4)
+    adb("shell", "input", "text", PIN)
+    adb("shell", "input", "keyevent", "66")
+    time.sleep(3)
+
+
+def check_lock():
+    """Uses the phone code: an emulator has no real fingerprint."""
+    adb("shell", "locksettings", "set-pin", PIN)
+    try:
+        start_app()
+        tap("Settings")
+        tap("Lock the app", scroll=True)
+        type_pin()
+        adb("shell", "am", "force-stop", APP)
+        start_app()
+        time.sleep(4)
+        if find(QUESTION):
+            raise SystemExit("FAILED: the locked app shows the journal")
+        print("OK: the locked app hides the journal")
+        type_pin()
+        wait_until("the phone code opens the app", lambda: find(QUESTION) is not None)
+    finally:
+        adb("shell", "locksettings", "clear", "--old", PIN, check=False)
+
+
 def main():
     adb("install", "-r", "-g", "app/build/outputs/apk/debug/app-debug.apk")
     start_app()
@@ -95,7 +126,8 @@ def main():
     wait_until("the phone has restarted", boot_finished, timeout=300)
     wait_until("the reminder is planned again after a restart, without opening the app", alarm_planned, timeout=180)
 
-    start_app()
+    check_lock()
+
     tap("Settings")
     tap("Erase everything", scroll=True)
     tap("I understand that nothing can be recovered")
@@ -105,7 +137,7 @@ def main():
     wait_until("the app has closed", lambda: not adb("shell", "pidof", APP, check=False).strip())
 
     start_app()
-    wait_until("the app starts again, empty", lambda: find("What are you grateful for today?") is not None)
+    wait_until("the app starts again, empty and unlocked", lambda: find(QUESTION) is not None)
 
 
 if __name__ == "__main__":

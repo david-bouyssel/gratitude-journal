@@ -52,7 +52,9 @@ android {
         unitTests.all {
             // Robolectric downloads Android itself: use the same mirror as settings.gradle.kts.
             it.systemProperty("robolectric.pixelCopyRenderMode", "hardware")
-            it.maxHeapSize = "2g"
+            it.maxHeapSize = "1536m"
+            // Test classes are independent of each other: two processes share them.
+            it.maxParallelForks = 2
             it.systemProperty(
                 "robolectric.dependency.repo.url",
                 "https://maven-central.storage-download.googleapis.com/maven2",
@@ -94,6 +96,7 @@ dependencies {
     implementation(libs.room.ktx)
     ksp(libs.room.compiler)
     implementation(libs.sqlite)
+    implementation(libs.androidx.biometric)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.datastore.preferences)
     implementation(libs.sqlcipher)
@@ -125,6 +128,9 @@ val allowedPermissions = setOf(
     "android.permission.POST_NOTIFICATIONS",
     // Plans the reminder again after a restart, which clears every alarm.
     "android.permission.RECEIVE_BOOT_COMPLETED",
+    // Optional lock, off by default. Added by androidx.biometric; granted without asking the user.
+    "android.permission.USE_BIOMETRIC",
+    "android.permission.USE_FINGERPRINT",
     // Added by androidx.core, private to this app: protects its own broadcast receivers.
     "io.github.davidbouyssel.gratitude.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
 )

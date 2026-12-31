@@ -1,5 +1,6 @@
 package io.github.davidbouyssel.gratitude.ui
 
+import android.app.Activity
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -21,6 +22,8 @@ import io.github.davidbouyssel.gratitude.data.JournalDatabase
 import io.github.davidbouyssel.gratitude.data.JournalRepository
 import io.github.davidbouyssel.gratitude.reminder.AndroidReminderAlarms
 import io.github.davidbouyssel.gratitude.reminder.AndroidReminderNotifier
+import io.github.davidbouyssel.gratitude.security.AppLock
+import io.github.davidbouyssel.gratitude.security.Authenticator
 import io.github.davidbouyssel.gratitude.settings.SettingsStore
 import io.github.davidbouyssel.gratitude.ui.theme.GratitudeTheme
 import org.junit.rules.ExternalResource
@@ -64,6 +67,10 @@ class TestServices(private val journal: JournalAccess? = null) : ExternalResourc
         private set
     lateinit var services: AppServices
         private set
+    val authenticator = FakeAuthenticator()
+
+    /** Milliseconds since the phone started, as seen by the app lock. */
+    var elapsed = 0L
     var eraseRequests = 0
         private set
     var eraseAccepted = true
@@ -83,9 +90,23 @@ class TestServices(private val journal: JournalAccess? = null) : ExternalResourc
             alarms = AndroidReminderAlarms(context),
             notifier = AndroidReminderNotifier(context),
             eraseEverything = { eraseRequests++; eraseAccepted },
+            authenticator = authenticator,
+            lock = AppLock { elapsed },
             now = { TestToday.atTime(12, 0).atZone(ZoneId.of("Europe/Paris")) },
         )
     }
 
     override fun after() = database.close()
+}
+
+class FakeAuthenticator : Authenticator {
+    var available = true
+    var accepts = true
+    var requests = 0
+
+    override fun isAvailable() = available
+    override fun authenticate(activity: Activity, onSuccess: () -> Unit) {
+        requests++
+        if (accepts) onSuccess()
+    }
 }
