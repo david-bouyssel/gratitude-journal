@@ -40,6 +40,8 @@ Code, commentaires et messages de commit en anglais ; documentation en français
 - Permissions : liste blanche `allowedPermissions` dans `app/build.gradle.kts`, contrôlée sur le manifeste fusionné
   (debug et release). N'y ajouter une permission qu'avec une raison écrite et l'accord du propriétaire.
 - `TranslationsTest` : aucun texte manquant ni partie variable différente dans une langue.
+- `AccessibilityTest` : contraste, taille des zones à toucher et libellés lus à voix haute, sur chaque écran.
+- `PrivateTypingTest` : le clavier ne doit pas apprendre ce qui est écrit dans le journal.
 - `PrivacyTest` : sauvegarde et transfert d'appareil désactivés.
 
 ## Format d'export

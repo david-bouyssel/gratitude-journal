@@ -13,3 +13,5 @@ Les images de `app/src/test/screenshots` sont comparées à chaque exécution de
 - **Échec de comparaison** : ouvrir les fichiers `*_compare.png` dans `app/build/outputs/roborazzi`.
   Si le changement est voulu, réenregistrer. Sinon, corriger le code. Ne jamais relever le seuil de tolérance pour passer.
 - Un seul écran : `./gradlew :app:recordRoborazziDebug --tests '*NomDuTest*'`.
+- `languages/` : écrans principaux dans chaque langue. `large_text/` : très petit écran, texte deux fois plus grand.
+- Changer d'onglet avec `performSemanticsAction(SemanticsActions.OnClick)` avant une capture : le halo d'un appui la rendrait instable.
