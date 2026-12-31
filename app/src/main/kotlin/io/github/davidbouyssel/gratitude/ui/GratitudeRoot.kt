@@ -1,0 +1,91 @@
+package io.github.davidbouyssel.gratitude.ui
+
+import androidx.activity.compose.LocalActivity
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.core.view.WindowCompat
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.github.davidbouyssel.gratitude.AppServices
+import io.github.davidbouyssel.gratitude.R
+import io.github.davidbouyssel.gratitude.data.JournalRepository
+import io.github.davidbouyssel.gratitude.security.JournalLockedException
+import io.github.davidbouyssel.gratitude.ui.theme.GratitudeTheme
+import io.github.davidbouyssel.gratitude.ui.theme.isDark
+
+private sealed interface JournalState {
+    data object Opening : JournalState
+    data object Unreadable : JournalState
+    data class Ready(val repository: JournalRepository) : JournalState
+}
+
+@Composable
+fun GratitudeRoot(services: AppServices) {
+    val settings by services.settings.settings.collectAsStateWithLifecycle(initialValue = null)
+    val current = settings ?: return // Stay on the window background until the theme is known.
+    val dark = current.theme.isDark()
+    SystemBarIcons(dark)
+
+    GratitudeTheme(dark) {
+        Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+            val journal by produceState<JournalState>(JournalState.Opening, services) {
+                value = try {
+                    JournalState.Ready(services.journal.open())
+                } catch (_: JournalLockedException) {
+                    JournalState.Unreadable
+                }
+            }
+            when (val state = journal) {
+                JournalState.Opening -> Unit
+                JournalState.Unreadable -> UnreadableJournalScreen()
+                is JournalState.Ready -> MainNavigation(services, state.repository)
+            }
+        }
+    }
+}
+
+/** Keeps the clock and battery icons readable when the app theme differs from the system one. */
+@Composable
+private fun SystemBarIcons(dark: Boolean) {
+    val window = LocalActivity.current?.window ?: return
+    LaunchedEffect(dark) {
+        WindowCompat.getInsetsController(window, window.decorView).run {
+            isAppearanceLightStatusBars = !dark
+            isAppearanceLightNavigationBars = !dark
+        }
+    }
+}
+
+@Composable
+fun UnreadableJournalScreen() {
+    Column(
+        Modifier.fillMaxSize().safeDrawingPadding().padding(32.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Text(
+            stringResource(R.string.locked_title),
+            style = MaterialTheme.typography.headlineSmall,
+            textAlign = TextAlign.Center,
+        )
+        Text(
+            stringResource(R.string.locked_message),
+            style = MaterialTheme.typography.bodyLarge,
+            textAlign = TextAlign.Center,
+        )
+    }
+}

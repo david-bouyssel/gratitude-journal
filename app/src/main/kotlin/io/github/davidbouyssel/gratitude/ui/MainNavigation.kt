@@ -1,0 +1,105 @@
+package io.github.davidbouyssel.gratitude.ui
+
+import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.DateRange
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import io.github.davidbouyssel.gratitude.AppServices
+import io.github.davidbouyssel.gratitude.R
+import io.github.davidbouyssel.gratitude.data.JournalRepository
+
+enum class Tab(val route: String, @StringRes val label: Int) {
+    TODAY("today", R.string.tab_today),
+    CALENDAR("calendar", R.string.tab_calendar),
+    STATS("stats", R.string.tab_stats),
+    SETTINGS("settings", R.string.tab_settings),
+}
+
+@Composable
+private fun Tab.icon(): ImageVector = when (this) {
+    Tab.TODAY -> Icons.Default.Edit
+    Tab.CALENDAR -> Icons.Default.DateRange
+    Tab.STATS -> ImageVector.vectorResource(R.drawable.ic_stats)
+    Tab.SETTINGS -> Icons.Default.Settings
+}
+
+@Composable
+fun MainNavigation(services: AppServices, repository: JournalRepository) {
+    val navController = rememberNavController()
+    val entry by navController.currentBackStackEntryAsState()
+    val currentTab = Tab.entries.find { it.route == entry?.destination?.route }
+
+    Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
+        bottomBar = {
+            if (currentTab != null) {
+                TabBar(currentTab) { tab ->
+                    navController.navigate(tab.route) {
+                        popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                        launchSingleTop = true
+                        restoreState = true
+                    }
+                }
+            }
+        },
+    ) { padding ->
+        NavHost(
+            navController,
+            startDestination = Tab.TODAY.route,
+            modifier = Modifier.padding(padding).consumeWindowInsets(padding),
+        ) {
+            Tab.entries.forEach { tab -> composable(tab.route) { ComingSoon(tab) } }
+        }
+    }
+}
+
+@Composable
+fun TabBar(selected: Tab, onSelect: (Tab) -> Unit) {
+    NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
+        Tab.entries.forEach { tab ->
+            NavigationBarItem(
+                selected = tab == selected,
+                onClick = { onSelect(tab) },
+                icon = { Icon(tab.icon(), contentDescription = null) },
+                label = { Text(stringResource(tab.label), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                colors = NavigationBarItemDefaults.colors(
+                    selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                    selectedTextColor = MaterialTheme.colorScheme.onSurface,
+                    indicatorColor = MaterialTheme.colorScheme.primaryContainer,
+                ),
+            )
+        }
+    }
+}
+
+@Composable
+private fun ComingSoon(tab: Tab) {
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        Text(stringResource(tab.label), style = MaterialTheme.typography.headlineMedium)
+    }
+}

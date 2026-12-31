@@ -7,8 +7,10 @@ import io.github.davidbouyssel.gratitude.data.JournalStore
 import io.github.davidbouyssel.gratitude.settings.SettingsStore
 
 class GratitudeApp : Application() {
-    val journalStore by lazy { JournalStore(this) }
-    val settingsStore by lazy {
-        SettingsStore(PreferenceDataStoreFactory.create { preferencesDataStoreFile("settings") })
+    val services by lazy {
+        AppServices(
+            journal = JournalStore(this),
+            settings = SettingsStore(PreferenceDataStoreFactory.create { preferencesDataStoreFile("settings") }),
+        )
     }
 }

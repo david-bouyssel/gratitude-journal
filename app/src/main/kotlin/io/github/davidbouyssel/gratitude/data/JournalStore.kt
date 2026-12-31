@@ -15,20 +15,24 @@ import kotlinx.coroutines.withContext
 import net.zetetic.database.sqlcipher.SupportOpenHelperFactory
 import java.io.File
 
+interface JournalAccess {
+    /** @throws JournalLockedException when the journal exists but cannot be decrypted. */
+    suspend fun open(): JournalRepository
+}
+
 /** Opens the encrypted journal, once, away from the main thread. */
 class JournalStore(
     private val context: Context,
     private val databaseName: String = "journal.db",
     cipher: () -> KeyCipher = { KeystoreCipher() },
     private val dispatcher: CoroutineDispatcher = Dispatchers.IO,
-) {
+) : JournalAccess {
     private val mutex = Mutex()
     private val key by lazy { DatabaseKey(File(context.noBackupFilesDir, "$databaseName.key"), cipher()) }
     private var database: JournalDatabase? = null
     private var repository: JournalRepository? = null
 
-    /** @throws JournalLockedException when the journal exists but cannot be decrypted. */
-    suspend fun open(): JournalRepository = withContext(dispatcher) {
+    override suspend fun open(): JournalRepository = withContext(dispatcher) {
         mutex.withLock { repository ?: openEncrypted() }
     }
 

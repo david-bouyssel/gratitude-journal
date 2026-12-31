@@ -1,4 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Gratitude</string>
+
+    <!-- Navigation -->
+    <string name="tab_today">Today</string>
+    <string name="tab_calendar">Calendar</string>
+    <string name="tab_stats">Statistics</string>
+    <string name="tab_settings">Settings</string>
+
+    <!-- Startup problem -->
+    <string name="locked_title">Your journal cannot be opened</string>
+    <string name="locked_message">Its encryption key is no longer available on this phone. Nothing has been erased.</string>
 </resources>
