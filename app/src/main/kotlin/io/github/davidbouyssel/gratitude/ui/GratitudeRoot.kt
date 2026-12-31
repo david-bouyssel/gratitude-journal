@@ -34,6 +34,7 @@ import io.github.davidbouyssel.gratitude.AppServices
 import io.github.davidbouyssel.gratitude.R
 import io.github.davidbouyssel.gratitude.data.JournalRepository
 import io.github.davidbouyssel.gratitude.security.JournalLockedException
+import io.github.davidbouyssel.gratitude.ui.common.PrivateTyping
 import io.github.davidbouyssel.gratitude.ui.settings.ResetScreen
 import io.github.davidbouyssel.gratitude.ui.theme.GratitudeTheme
 import io.github.davidbouyssel.gratitude.ui.theme.isDark
@@ -70,7 +71,7 @@ fun GratitudeRoot(services: AppServices) {
                 state == JournalState.Unreadable -> UnreadableJournal(services.eraseEverything)
                 // Kept aside while locked: the user finds the same screen and the same unsaved text again.
                 state is JournalState.Ready -> screens.SaveableStateProvider("main") {
-                    MainNavigation(services, state.repository)
+                    PrivateTyping { MainNavigation(services, state.repository) }
                 }
             }
         }
