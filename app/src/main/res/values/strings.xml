@@ -49,6 +49,29 @@
         <item quantity="other">%d gratitudes</item>
     </plurals>
 
+    <!-- Settings -->
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_theme">Theme</string>
+    <string name="theme_system">Same as the phone</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_lists">Lists</string>
+    <string name="settings_recipients">Recipients</string>
+    <string name="settings_recipients_summary">The people you thank</string>
+    <string name="settings_categories">Categories</string>
+    <string name="settings_categories_summary">The subjects of your gratitudes</string>
+
+    <!-- Editing the recipients and categories -->
+    <string name="labels_help">Turn off the entries you do not need. Those you added can be renamed, and deleted as long as they have never been used.</string>
+    <string name="labels_add">Add an entry</string>
+    <string name="labels_rename">Rename</string>
+    <string name="labels_name">Name</string>
+    <!-- %1$s: name of the entry -->
+    <string name="labels_rename_description">Rename %1$s</string>
+    <string name="labels_delete_description">Delete %1$s</string>
+    <string name="labels_error_duplicate">This name is already in the list</string>
+    <string name="labels_error_too_long">This name is too long</string>
+
     <!-- Built-in recipients -->
     <string name="recipient_spouse">Spouse</string>
     <string name="recipient_parent">Parent</string>

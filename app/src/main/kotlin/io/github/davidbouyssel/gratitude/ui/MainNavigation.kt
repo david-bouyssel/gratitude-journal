@@ -34,9 +34,12 @@ import androidx.navigation.navArgument
 import io.github.davidbouyssel.gratitude.AppServices
 import io.github.davidbouyssel.gratitude.R
 import io.github.davidbouyssel.gratitude.data.JournalRepository
+import io.github.davidbouyssel.gratitude.domain.LabelKind
 import io.github.davidbouyssel.gratitude.ui.calendar.CalendarRoute
 import io.github.davidbouyssel.gratitude.ui.common.rememberToday
 import io.github.davidbouyssel.gratitude.ui.day.DayRoute
+import io.github.davidbouyssel.gratitude.ui.settings.LabelsRoute
+import io.github.davidbouyssel.gratitude.ui.settings.SettingsRoute
 import java.time.LocalDate
 
 enum class Tab(val route: String, @StringRes val label: Int) {
@@ -94,7 +97,14 @@ fun MainNavigation(services: AppServices, repository: JournalRepository) {
                     onBack = { navController.popBackStack() },
                 )
             }
-            listOf(Tab.STATS, Tab.SETTINGS).forEach { tab -> composable(tab.route) { ComingSoon(tab) } }
+            composable(Tab.STATS.route) { ComingSoon(Tab.STATS) }
+            composable(Tab.SETTINGS.route) {
+                SettingsRoute(services, onOpenLabels = { navController.navigate("labels/$it") })
+            }
+            composable("labels/{kind}") { backStackEntry ->
+                val kind = LabelKind.valueOf(checkNotNull(backStackEntry.arguments?.getString("kind")))
+                LabelsRoute(repository, kind, onBack = { navController.popBackStack() })
+            }
         }
     }
 }
