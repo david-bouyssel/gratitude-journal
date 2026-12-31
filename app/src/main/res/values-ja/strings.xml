@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Navigation -->
+    <string name="tab_today">今日</string>
+    <string name="tab_calendar">カレンダー</string>
+    <string name="tab_stats">統計</string>
+    <string name="tab_settings">設定</string>
+
+    <!-- Reminder notification -->
+    <string name="reminder_channel">毎日のリマインダー</string>
+    <string name="reminder_title">感謝のひととき</string>
+    <string name="reminder_text">今日は誰に、何に感謝を伝えたいですか？</string>
+
+    <!-- Locked app -->
+    <string name="lock_title">日記はロックされています</string>
+    <string name="lock_unlock">ロックを解除</string>
+    <string name="lock_prompt">ご本人であることを確認してください</string>
+
+    <!-- Startup problem -->
+    <string name="locked_title">日記を開けません</string>
+    <string name="locked_message">暗号化キーがこのスマートフォンで使えなくなりました。何も消去されていません。</string>
+
+    <!-- Buttons and generic words -->
+    <string name="action_save">保存</string>
+    <string name="action_cancel">キャンセル</string>
+    <string name="action_back">戻る</string>
+    <string name="action_ok">OK</string>
+
+    <!-- Writing a day -->
+    <string name="day_title">今日、感謝していることは何ですか？</string>
+    <string name="day_title_past">この日、感謝したことは何ですか？</string>
+    <string name="day_recipient">誰に？</string>
+    <string name="day_text">感謝していること…</string>
+    <string name="day_category">カテゴリ（任意）</string>
+    <string name="day_category_none">カテゴリなし</string>
+    <string name="day_add">感謝を追加</string>
+    <!-- %1$d: position of the gratitude in the day, 1 to 3 -->
+    <string name="day_remove">%1$d件目の感謝を削除</string>
+    <string name="day_saved">保存しました</string>
+    <string name="day_error_recipient">相手を選んでください</string>
+    <string name="day_error_text">ひとこと書いてください</string>
+    <string name="day_error_too_long">文章が長すぎます</string>
+    <string name="day_discard_title">保存せずに移動しますか？</string>
+    <string name="day_discard_message">この日の変更は失われます。</string>
+    <string name="day_discard_confirm">移動する</string>
+
+    <!-- Calendar -->
+    <string name="calendar_previous">前の月</string>
+    <string name="calendar_next">次の月</string>
+    <string name="calendar_empty_day">この日の記録はありません。</string>
+    <string name="calendar_write">書く</string>
+    <string name="calendar_edit">編集</string>
+    <!-- Read aloud for a day of the calendar. %1$s: full date, %2$s: number of gratitudes -->
+    <string name="calendar_day_description">%1$s、%2$s</string>
+    <plurals name="gratitude_count">
+        <item quantity="other">感謝%d件</item>
+    </plurals>
+
+    <!-- Statistics -->
+    <string name="stats_empty">感謝をいくつか書くと、ここに統計が表示されます。</string>
+    <string name="stats_streak">現在の連続記録</string>
+    <string name="stats_best_streak">最長の連続記録</string>
+    <string name="stats_months">過去6か月の感謝</string>
+    <string name="stats_period_month">30日間</string>
+    <string name="stats_period_year">12か月</string>
+    <string name="stats_period_all">すべて</string>
+    <string name="stats_days">書いた日数</string>
+    <string name="stats_gratitudes">感謝の数</string>
+    <string name="stats_who">感謝した相手</string>
+    <string name="stats_categories">カテゴリ</string>
+    <string name="stats_words">よく使う言葉</string>
+    <string name="stats_others">その他すべて</string>
+    <string name="stats_period_empty">この期間の記録はありません。</string>
+    <plurals name="day_count">
+        <item quantity="other">%d日</item>
+    </plurals>
+
+    <!-- Settings -->
+    <string name="settings_reminder">リマインダー</string>
+    <string name="settings_reminder_daily">毎日のリマインダー</string>
+    <string name="settings_reminder_daily_summary">その日にまだ何も書いていない場合のみ</string>
+    <string name="settings_reminder_time">時刻</string>
+    <!-- %1$s: time of day, such as 8:00 PM. The phone may delay the reminder to save battery. -->
+    <string name="settings_reminder_time_summary">%1$sごろ。スマートフォンの都合で少し遅れることがあります</string>
+    <string name="settings_follow_up">2回目のリマインダー</string>
+    <string name="settings_follow_up_summary">まだ書いていない場合、1時間後に1回だけ</string>
+    <string name="settings_reminder_blocked">通知がブロックされています</string>
+    <string name="settings_reminder_blocked_summary">タップして、スマートフォンの設定で許可してください</string>
+    <string name="settings_appearance">表示</string>
+    <string name="settings_theme">テーマ</string>
+    <string name="settings_language">言語</string>
+    <string name="theme_system">スマートフォンと同じ</string>
+    <string name="theme_light">ライト</string>
+    <string name="theme_dark">ダーク</string>
+    <string name="settings_lists">リスト</string>
+    <string name="settings_recipients">感謝する相手</string>
+    <string name="settings_recipients_summary">感謝を伝える人たち</string>
+    <string name="settings_categories">カテゴリ</string>
+    <string name="settings_categories_summary">感謝のテーマ</string>
+
+    <string name="settings_privacy">プライバシー</string>
+    <string name="settings_lock">アプリをロック</string>
+    <string name="settings_lock_summary">開くときに指紋、顔、または画面ロックの暗証番号で確認します</string>
+    <string name="settings_lock_unavailable">先にこのスマートフォンの画面ロックを設定してください</string>
+    <string name="settings_data">データ</string>
+    <string name="settings_export">書き出し</string>
+    <string name="settings_export_summary">日記のコピーをファイルに保存します</string>
+
+    <!-- Export -->
+    <string name="export_title">日記を書き出す</string>
+    <string name="export_intro">日記はこのスマートフォンの中にしかありません。紛失したりアプリを削除したりした場合、このファイルが日記を取り戻す唯一の方法です。</string>
+    <string name="export_protect">パスワードで保護する</string>
+    <string name="export_unprotected_warning">パスワードがないと、ファイルを手に入れた人は誰でも日記を読めます。</string>
+    <string name="export_password_warning">パスワードは大切に保管してください。忘れると、ご自身を含め誰もファイルを開けません。</string>
+    <string name="export_password">パスワード</string>
+    <string name="export_password_again">パスワード（確認）</string>
+    <!-- %1$d: minimum number of characters -->
+    <string name="export_password_short">%1$d文字以上にしてください</string>
+    <string name="export_password_mismatch">2つのパスワードが一致しません</string>
+    <string name="export_button">保存場所を選ぶ</string>
+    <plurals name="export_done">
+        <item quantity="other">感謝%d件を書き出しました</item>
+    </plurals>
+    <string name="export_failed">ファイルを書き込めませんでした。別の場所をお試しください。</string>
+
+    <string name="settings_import">読み込み</string>
+    <string name="settings_import_summary">ファイルに保存した日記を復元します</string>
+
+    <!-- Import -->
+    <string name="import_title">日記を読み込む</string>
+    <string name="import_intro">このアプリで書き出したファイルを選んでください。変更の前に内容を確認できます。</string>
+    <string name="import_choose">ファイルを選ぶ</string>
+    <string name="import_password_needed">このファイルは保護されています。書き出したときのパスワードを入力してください。</string>
+    <string name="import_password_wrong">パスワードが違うか、ファイルが壊れています</string>
+    <string name="import_open">開く</string>
+    <plurals name="import_found">
+        <item quantity="other">このファイルには感謝が%d件あります</item>
+    </plurals>
+    <!-- %1$s and %2$s: full dates -->
+    <string name="import_dates">%1$sから%2$sまで</string>
+    <plurals name="import_unusable">
+        <item quantity="other">ファイル内の%d件は使用できないため、除外されます</item>
+    </plurals>
+    <string name="import_merge">統合</string>
+    <string name="import_merge_help">ファイルの内容を日記に追加します。すでに3件ある日は、今の内容が残ります。</string>
+    <string name="import_replace">置き換え</string>
+    <string name="import_replace_help">今の日記とリストを消去し、ファイルの内容を使います。</string>
+    <string name="import_replace_confirm_title">すべて置き換えますか？</string>
+    <string name="import_replace_confirm">今の日記は完全に消去されます。</string>
+    <!-- Each number is announced as "Added: 12" -->
+    <string name="import_result_added">追加：%1$d</string>
+    <string name="import_result_present">すでに日記にあるもの：%1$d</string>
+    <string name="import_result_full">その日がいっぱいのため除外：%1$d</string>
+    <string name="import_result_done">読み込みが完了しました</string>
+    <string name="import_error_format">このアプリで書き出したファイルではないか、壊れています。</string>
+    <string name="import_error_newer">新しいバージョンのアプリで作られたファイルです。アプリを更新してから、もう一度お試しください。</string>
+    <string name="import_error_read">ファイルを読み取れませんでした。</string>
+
+    <string name="settings_reset">すべて消去</string>
+    <string name="settings_reset_summary">空のアプリから始め直します</string>
+
+    <!-- Erasing everything -->
+    <string name="reset_title">すべて消去</string>
+    <string name="reset_message">感謝の記録、リスト、設定がこのスマートフォンから完全に消去されます。書き出したファイルには影響しません。</string>
+    <string name="reset_advice">コピーを残すには、先に日記を書き出してください。</string>
+    <string name="reset_closing">アプリは終了します。もう一度開くと最初から始められます。</string>
+    <string name="reset_understood">元に戻せないことを理解しました</string>
+    <string name="reset_button">今すぐすべて消去</string>
+    <string name="reset_failed">Androidがデータの消去を拒否しました。スマートフォンの設定にある、このアプリのストレージ画面から消去できます。</string>
+
+    <!-- Editing the recipients and categories -->
+    <string name="labels_help">不要な項目はオフにできます。追加した項目は名前を変更でき、一度も使っていなければ削除もできます。</string>
+    <string name="labels_add">項目を追加</string>
+    <string name="labels_rename">名前を変更</string>
+    <string name="labels_name">名前</string>
+    <!-- %1$s: name of the entry -->
+    <string name="labels_rename_description">「%1$s」の名前を変更</string>
+    <string name="labels_delete_description">「%1$s」を削除</string>
+    <string name="labels_error_duplicate">この名前はすでにリストにあります</string>
+    <string name="labels_error_too_long">名前が長すぎます</string>
+
+    <!-- Built-in recipients -->
+    <string name="recipient_spouse">パートナー</string>
+    <string name="recipient_parent">親</string>
+    <string name="recipient_child">子ども</string>
+    <string name="recipient_sibling">きょうだい</string>
+    <string name="recipient_grandparent">祖父母</string>
+    <string name="recipient_family">その他の家族</string>
+    <string name="recipient_friend">友人</string>
+    <string name="recipient_colleague">同僚</string>
+    <string name="recipient_teacher">先生・恩師</string>
+    <string name="recipient_caregiver">お世話をしてくれる人</string>
+    <string name="recipient_neighbor">近所の人</string>
+    <string name="recipient_stranger">知らない人</string>
+    <string name="recipient_god">神様</string>
+    <string name="recipient_nature">自然</string>
+    <string name="recipient_self">自分</string>
+    <string name="recipient_other">その他</string>
+
+    <!-- Built-in categories -->
+    <string name="category_family">家族</string>
+    <string name="category_friendship">友情</string>
+    <string name="category_love">愛</string>
+    <string name="category_health">健康</string>
+    <string name="category_work">仕事</string>
+    <string name="category_help">受けた助け</string>
+    <string name="category_learning">学び</string>
+    <string name="category_spirituality">心・信仰</string>
+    <string name="category_nature">自然</string>
+    <string name="category_food">食べ物</string>
+    <string name="category_home">住まい</string>
+    <string name="category_leisure">余暇</string>
+    <string name="category_small_joys">小さな喜び</string>
+</resources>

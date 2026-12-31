@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Gratitude</string>
+
+    <!-- Navigation -->
+    <string name="tab_today">Today</string>
+    <string name="tab_calendar">Calendar</string>
+    <string name="tab_stats">Statistics</string>
+    <string name="tab_settings">Settings</string>
+
+    <!-- Reminder notification -->
+    <string name="reminder_channel">Daily reminder</string>
+    <string name="reminder_title">A moment of gratitude</string>
+    <string name="reminder_text">Who or what would you like to thank today?</string>
+
+    <!-- Locked app -->
+    <string name="lock_title">Your journal is locked</string>
+    <string name="lock_unlock">Unlock</string>
+    <string name="lock_prompt">Confirm it is you</string>
+
+    <!-- Startup problem -->
+    <string name="locked_title">Your journal cannot be opened</string>
+    <string name="locked_message">Its encryption key is no longer available on this phone. Nothing has been erased.</string>
+
+    <!-- Buttons and generic words -->
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_back">Back</string>
+    <string name="action_ok">OK</string>
+
+    <!-- Writing a day -->
+    <string name="day_title">What are you grateful for today?</string>
+    <string name="day_title_past">What were you grateful for?</string>
+    <string name="day_recipient">To whom?</string>
+    <string name="day_text">Thank you for…</string>
+    <string name="day_category">Category (optional)</string>
+    <string name="day_category_none">No category</string>
+    <string name="day_add">Add a gratitude</string>
+    <!-- %1$d: position of the gratitude in the day, 1 to 3 -->
+    <string name="day_remove">Remove gratitude %1$d</string>
+    <string name="day_saved">Saved</string>
+    <string name="day_error_recipient">Choose someone</string>
+    <string name="day_error_text">Write a few words</string>
+    <string name="day_error_too_long">This text is too long</string>
+    <string name="day_discard_title">Leave without saving?</string>
+    <string name="day_discard_message">Your changes to this day will be lost.</string>
+    <string name="day_discard_confirm">Leave</string>
+
+    <!-- Calendar -->
+    <string name="calendar_previous">Previous month</string>
+    <string name="calendar_next">Next month</string>
+    <string name="calendar_empty_day">Nothing written on this day.</string>
+    <string name="calendar_write">Write</string>
+    <string name="calendar_edit">Edit</string>
+    <!-- Read aloud for a day of the calendar. %1$s: full date, %2$s: number of gratitudes -->
+    <string name="calendar_day_description">%1$s, %2$s</string>
+    <plurals name="gratitude_count">
+        <item quantity="one">%d gratitude</item>
+        <item quantity="other">%d gratitudes</item>
+    </plurals>
+
+    <!-- Statistics -->
+    <string name="stats_empty">Your statistics will appear here once you have written a few gratitudes.</string>
+    <string name="stats_streak">Current streak</string>
+    <string name="stats_best_streak">Longest streak</string>
+    <string name="stats_months">Gratitudes in the last six months</string>
+    <string name="stats_period_month">30 days</string>
+    <string name="stats_period_year">12 months</string>
+    <string name="stats_period_all">Everything</string>
+    <string name="stats_days">Days written</string>
+    <string name="stats_gratitudes">Gratitudes</string>
+    <string name="stats_who">Who you thank</string>
+    <string name="stats_categories">Categories</string>
+    <string name="stats_words">Words you often use</string>
+    <string name="stats_others">All others</string>
+    <string name="stats_period_empty">Nothing written during this period.</string>
+    <plurals name="day_count">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+
+    <!-- Settings -->
+    <string name="settings_reminder">Reminder</string>
+    <string name="settings_reminder_daily">Daily reminder</string>
+    <string name="settings_reminder_daily_summary">Only if you have not written anything that day</string>
+    <string name="settings_reminder_time">Time</string>
+    <!-- %1$s: time of day, such as 8:00 PM. The phone may delay the reminder to save battery. -->
+    <string name="settings_reminder_time_summary">Around %1$s, the phone may delay it a little</string>
+    <string name="settings_follow_up">Second reminder</string>
+    <string name="settings_follow_up_summary">One hour later, only once, if you still have not written</string>
+    <string name="settings_reminder_blocked">Notifications are blocked</string>
+    <string name="settings_reminder_blocked_summary">Tap to allow them in the phone settings</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_language">Language</string>
+    <string name="theme_system">Same as the phone</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_lists">Lists</string>
+    <string name="settings_recipients">Recipients</string>
+    <string name="settings_recipients_summary">The people you thank</string>
+    <string name="settings_categories">Categories</string>
+    <string name="settings_categories_summary">The subjects of your gratitudes</string>
+
+    <string name="settings_privacy">Privacy</string>
+    <string name="settings_lock">Lock the app</string>
+    <string name="settings_lock_summary">Ask for your fingerprint, face or phone code when opening</string>
+    <string name="settings_lock_unavailable">Set up a screen lock on this phone first</string>
+    <string name="settings_data">Data</string>
+    <string name="settings_export">Export</string>
+    <string name="settings_export_summary">Save a copy of your journal in a file</string>
+
+    <!-- Export -->
+    <string name="export_title">Export the journal</string>
+    <string name="export_intro">Your journal only exists on this phone. If you lose the phone or uninstall the app, this file is the only way to get it back.</string>
+    <string name="export_protect">Protect with a password</string>
+    <string name="export_unprotected_warning">Without a password, anyone who gets the file can read your journal.</string>
+    <string name="export_password_warning">Keep this password safe: without it, nobody can open the file, not even you.</string>
+    <string name="export_password">Password</string>
+    <string name="export_password_again">Same password again</string>
+    <!-- %1$d: minimum number of characters -->
+    <string name="export_password_short">At least %1$d characters</string>
+    <string name="export_password_mismatch">The two passwords are different</string>
+    <string name="export_button">Choose where to save</string>
+    <plurals name="export_done">
+        <item quantity="one">%d gratitude exported</item>
+        <item quantity="other">%d gratitudes exported</item>
+    </plurals>
+    <string name="export_failed">The file could not be written. Try another place.</string>
+
+    <string name="settings_import">Import</string>
+    <string name="settings_import_summary">Bring back a journal saved in a file</string>
+
+    <!-- Import -->
+    <string name="import_title">Import a journal</string>
+    <string name="import_intro">Choose a file exported by this app. You will see what it contains before anything changes.</string>
+    <string name="import_choose">Choose a file</string>
+    <string name="import_password_needed">This file is protected. Type the password chosen during the export.</string>
+    <string name="import_password_wrong">Wrong password, or damaged file</string>
+    <string name="import_open">Open</string>
+    <plurals name="import_found">
+        <item quantity="one">This file contains %d gratitude</item>
+        <item quantity="other">This file contains %d gratitudes</item>
+    </plurals>
+    <!-- %1$s and %2$s: full dates -->
+    <string name="import_dates">From %1$s to %2$s</string>
+    <plurals name="import_unusable">
+        <item quantity="one">%d entry of the file cannot be used and will be left out</item>
+        <item quantity="other">%d entries of the file cannot be used and will be left out</item>
+    </plurals>
+    <string name="import_merge">Merge</string>
+    <string name="import_merge_help">Add the file to your journal. On a day that already has three gratitudes, yours are kept.</string>
+    <string name="import_replace">Replace</string>
+    <string name="import_replace_help">Erase your current journal and lists, then use those of the file.</string>
+    <string name="import_replace_confirm_title">Replace everything?</string>
+    <string name="import_replace_confirm">Your current journal will be erased for good.</string>
+    <!-- Each number is announced as "Added: 12" -->
+    <string name="import_result_added">Added: %1$d</string>
+    <string name="import_result_present">Already in your journal: %1$d</string>
+    <string name="import_result_full">Left out because the day was full: %1$d</string>
+    <string name="import_result_done">Import finished</string>
+    <string name="import_error_format">This file was not exported by this app, or it is damaged.</string>
+    <string name="import_error_newer">This file comes from a newer version of the app. Update the app, then try again.</string>
+    <string name="import_error_read">The file could not be read.</string>
+
+    <string name="settings_reset">Erase everything</string>
+    <string name="settings_reset_summary">Start again with an empty app</string>
+
+    <!-- Erasing everything -->
+    <string name="reset_title">Erase everything</string>
+    <string name="reset_message">Your gratitudes, your lists and your settings will be erased from this phone for good. Files you have exported are not touched.</string>
+    <string name="reset_advice">To keep a copy, export your journal first.</string>
+    <string name="reset_closing">The app will close. Open it again to start afresh.</string>
+    <string name="reset_understood">I understand that nothing can be recovered</string>
+    <string name="reset_button">Erase everything now</string>
+    <string name="reset_failed">Android refused to erase the data. You can do it from the phone settings, in the storage page of this app.</string>
+
+    <!-- Editing the recipients and categories -->
+    <string name="labels_help">Turn off the entries you do not need. Those you added can be renamed, and deleted as long as they have never been used.</string>
+    <string name="labels_add">Add an entry</string>
+    <string name="labels_rename">Rename</string>
+    <string name="labels_name">Name</string>
+    <!-- %1$s: name of the entry -->
+    <string name="labels_rename_description">Rename %1$s</string>
+    <string name="labels_delete_description">Delete %1$s</string>
+    <string name="labels_error_duplicate">This name is already in the list</string>
+    <string name="labels_error_too_long">This name is too long</string>
+
+    <!-- Built-in recipients -->
+    <string name="recipient_spouse">Spouse</string>
+    <string name="recipient_parent">Parent</string>
+    <string name="recipient_child">Child</string>
+    <string name="recipient_sibling">Brother or sister</string>
+    <string name="recipient_grandparent">Grandparent</string>
+    <string name="recipient_family">Other family</string>
+    <string name="recipient_friend">Friend</string>
+    <string name="recipient_colleague">Colleague</string>
+    <string name="recipient_teacher">Teacher or mentor</string>
+    <string name="recipient_caregiver">Caregiver</string>
+    <string name="recipient_neighbor">Neighbor</string>
+    <string name="recipient_stranger">Stranger</string>
+    <string name="recipient_god">God</string>
+    <string name="recipient_nature">Nature</string>
+    <string name="recipient_self">Myself</string>
+    <string name="recipient_other">Other</string>
+
+    <!-- Built-in categories -->
+    <string name="category_family">Family</string>
+    <string name="category_friendship">Friendship</string>
+    <string name="category_love">Love</string>
+    <string name="category_health">Health</string>
+    <string name="category_work">Work</string>
+    <string name="category_help">Help received</string>
+    <string name="category_learning">Learning</string>
+    <string name="category_spirituality">Spirituality</string>
+    <string name="category_nature">Nature</string>
+    <string name="category_food">Food</string>
+    <string name="category_home">Home</string>
+    <string name="category_leisure">Leisure</string>
+    <string name="category_small_joys">Small joys</string>
+
+    <!-- Each language is written in that language, so that anyone can find their own -->
+    <string name="language_en" translatable="false">English</string>
+    <string name="language_fr" translatable="false">Français</string>
+    <string name="language_it" translatable="false">Italiano</string>
+    <string name="language_de" translatable="false">Deutsch</string>
+    <string name="language_es" translatable="false">Español</string>
+    <string name="language_pt" translatable="false">Português (Brasil)</string>
+    <string name="language_zh" translatable="false">简体中文</string>
+    <string name="language_ja" translatable="false">日本語</string>
+    <string name="language_ko" translatable="false">한국어</string>
+</resources>

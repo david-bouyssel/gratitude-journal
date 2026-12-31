@@ -1,0 +1,45 @@
+{
+    "format": "gratitude-journal",
+    "version": 1,
+    "exportedAt": "2026-12-31T20:00:00Z",
+    "recipients": [
+        {
+            "id": "recipient.friend",
+            "hidden": true
+        },
+        {
+            "id": "marie-id",
+            "name": "Marie"
+        }
+    ],
+    "categories": [
+        {
+            "id": "category.love"
+        },
+        {
+            "id": "music-id",
+            "name": "Musique"
+        }
+    ],
+    "gratitudes": [
+        {
+            "id": "g1",
+            "date": "2026-12-24",
+            "recipient": "marie-id",
+            "text": "le \"café\"\nà deux ☕",
+            "category": "music-id"
+        },
+        {
+            "id": "g2",
+            "date": "2026-12-24",
+            "recipient": "recipient.god",
+            "text": "家族と公園"
+        },
+        {
+            "id": "g3",
+            "date": "2026-12-31",
+            "recipient": "recipient.friend",
+            "text": "son aide"
+        }
+    ]
+}

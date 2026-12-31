@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Navigation -->
+    <string name="tab_today">今天</string>
+    <string name="tab_calendar">日历</string>
+    <string name="tab_stats">统计</string>
+    <string name="tab_settings">设置</string>
+
+    <!-- Reminder notification -->
+    <string name="reminder_channel">每日提醒</string>
+    <string name="reminder_title">感恩时刻</string>
+    <string name="reminder_text">今天你想感谢谁，或感谢什么？</string>
+
+    <!-- Locked app -->
+    <string name="lock_title">你的日记已锁定</string>
+    <string name="lock_unlock">解锁</string>
+    <string name="lock_prompt">请确认是你本人</string>
+
+    <!-- Startup problem -->
+    <string name="locked_title">无法打开你的日记</string>
+    <string name="locked_message">这部手机上已找不到它的加密密钥。没有任何内容被删除。</string>
+
+    <!-- Buttons and generic words -->
+    <string name="action_save">保存</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_back">返回</string>
+    <string name="action_ok">确定</string>
+
+    <!-- Writing a day -->
+    <string name="day_title">今天你感恩什么？</string>
+    <string name="day_title_past">那天你感恩什么？</string>
+    <string name="day_recipient">感谢谁？</string>
+    <string name="day_text">感谢……</string>
+    <string name="day_category">分类（可选）</string>
+    <string name="day_category_none">无分类</string>
+    <string name="day_add">添加一条感恩</string>
+    <!-- %1$d: position of the gratitude in the day, 1 to 3 -->
+    <string name="day_remove">移除第 %1$d 条感恩</string>
+    <string name="day_saved">已保存</string>
+    <string name="day_error_recipient">请选择一个对象</string>
+    <string name="day_error_text">请写几个字</string>
+    <string name="day_error_too_long">文字太长</string>
+    <string name="day_discard_title">不保存就离开？</string>
+    <string name="day_discard_message">你对这一天的修改将会丢失。</string>
+    <string name="day_discard_confirm">离开</string>
+
+    <!-- Calendar -->
+    <string name="calendar_previous">上个月</string>
+    <string name="calendar_next">下个月</string>
+    <string name="calendar_empty_day">这一天没有记录。</string>
+    <string name="calendar_write">写一写</string>
+    <string name="calendar_edit">编辑</string>
+    <!-- Read aloud for a day of the calendar. %1$s: full date, %2$s: number of gratitudes -->
+    <string name="calendar_day_description">%1$s，%2$s</string>
+    <plurals name="gratitude_count">
+        <item quantity="other">%d 条感恩</item>
+    </plurals>
+
+    <!-- Statistics -->
+    <string name="stats_empty">写下几条感恩后，统计会显示在这里。</string>
+    <string name="stats_streak">当前连续</string>
+    <string name="stats_best_streak">最长连续</string>
+    <string name="stats_months">最近六个月的感恩</string>
+    <string name="stats_period_month">30 天</string>
+    <string name="stats_period_year">12 个月</string>
+    <string name="stats_period_all">全部</string>
+    <string name="stats_days">记录天数</string>
+    <string name="stats_gratitudes">感恩条数</string>
+    <string name="stats_who">你感谢的对象</string>
+    <string name="stats_categories">分类</string>
+    <string name="stats_words">你的常用词</string>
+    <string name="stats_others">其他全部</string>
+    <string name="stats_period_empty">这段时间没有记录。</string>
+    <plurals name="day_count">
+        <item quantity="other">%d 天</item>
+    </plurals>
+
+    <!-- Settings -->
+    <string name="settings_reminder">提醒</string>
+    <string name="settings_reminder_daily">每日提醒</string>
+    <string name="settings_reminder_daily_summary">仅在当天还没有记录时提醒</string>
+    <string name="settings_reminder_time">时间</string>
+    <!-- %1$s: time of day, such as 8:00 PM. The phone may delay the reminder to save battery. -->
+    <string name="settings_reminder_time_summary">大约 %1$s，手机可能会稍有延迟</string>
+    <string name="settings_follow_up">再次提醒</string>
+    <string name="settings_follow_up_summary">一小时后，如果仍未记录，只再提醒一次</string>
+    <string name="settings_reminder_blocked">通知已被屏蔽</string>
+    <string name="settings_reminder_blocked_summary">点按即可在手机设置中允许</string>
+    <string name="settings_appearance">外观</string>
+    <string name="settings_theme">主题</string>
+    <string name="settings_language">语言</string>
+    <string name="theme_system">跟随手机</string>
+    <string name="theme_light">浅色</string>
+    <string name="theme_dark">深色</string>
+    <string name="settings_lists">列表</string>
+    <string name="settings_recipients">感谢对象</string>
+    <string name="settings_recipients_summary">你感谢的人</string>
+    <string name="settings_categories">分类</string>
+    <string name="settings_categories_summary">你感恩的主题</string>
+
+    <string name="settings_privacy">隐私</string>
+    <string name="settings_lock">锁定应用</string>
+    <string name="settings_lock_summary">打开时需要指纹、面容或手机密码</string>
+    <string name="settings_lock_unavailable">请先在这部手机上设置屏幕锁定</string>
+    <string name="settings_data">数据</string>
+    <string name="settings_export">导出</string>
+    <string name="settings_export_summary">将日记副本保存为文件</string>
+
+    <!-- Export -->
+    <string name="export_title">导出日记</string>
+    <string name="export_intro">你的日记只存在于这部手机上。如果手机丢失或卸载了应用，这个文件是找回日记的唯一方法。</string>
+    <string name="export_protect">用密码保护</string>
+    <string name="export_unprotected_warning">如果没有密码，任何拿到文件的人都能读到你的日记。</string>
+    <string name="export_password_warning">请妥善保管密码：没有它，谁也打不开这个文件，包括你自己。</string>
+    <string name="export_password">密码</string>
+    <string name="export_password_again">再次输入密码</string>
+    <!-- %1$d: minimum number of characters -->
+    <string name="export_password_short">至少 %1$d 个字符</string>
+    <string name="export_password_mismatch">两次输入的密码不同</string>
+    <string name="export_button">选择保存位置</string>
+    <plurals name="export_done">
+        <item quantity="other">已导出 %d 条感恩</item>
+    </plurals>
+    <string name="export_failed">无法写入文件。请换一个位置。</string>
+
+    <string name="settings_import">导入</string>
+    <string name="settings_import_summary">恢复保存在文件中的日记</string>
+
+    <!-- Import -->
+    <string name="import_title">导入日记</string>
+    <string name="import_intro">请选择由本应用导出的文件。在进行任何更改之前，你会先看到其中的内容。</string>
+    <string name="import_choose">选择文件</string>
+    <string name="import_password_needed">此文件受密码保护。请输入导出时设置的密码。</string>
+    <string name="import_password_wrong">密码错误，或文件已损坏</string>
+    <string name="import_open">打开</string>
+    <plurals name="import_found">
+        <item quantity="other">此文件包含 %d 条感恩</item>
+    </plurals>
+    <!-- %1$s and %2$s: full dates -->
+    <string name="import_dates">%1$s 至 %2$s</string>
+    <plurals name="import_unusable">
+        <item quantity="other">文件中有 %d 条内容无法使用，将被忽略</item>
+    </plurals>
+    <string name="import_merge">合并</string>
+    <string name="import_merge_help">将文件内容添加到你的日记。如果某天已有三条感恩，则保留你原有的。</string>
+    <string name="import_replace">替换</string>
+    <string name="import_replace_help">清除当前的日记和列表，改用文件中的内容。</string>
+    <string name="import_replace_confirm_title">全部替换？</string>
+    <string name="import_replace_confirm">你当前的日记将被永久清除。</string>
+    <!-- Each number is announced as "Added: 12" -->
+    <string name="import_result_added">已添加：%1$d</string>
+    <string name="import_result_present">日记中已有：%1$d</string>
+    <string name="import_result_full">因当天已满而忽略：%1$d</string>
+    <string name="import_result_done">导入完成</string>
+    <string name="import_error_format">此文件不是由本应用导出的，或已损坏。</string>
+    <string name="import_error_newer">此文件来自更新版本的应用。请更新应用后再试。</string>
+    <string name="import_error_read">无法读取文件。</string>
+
+    <string name="settings_reset">清除全部</string>
+    <string name="settings_reset_summary">从空白的应用重新开始</string>
+
+    <!-- Erasing everything -->
+    <string name="reset_title">清除全部</string>
+    <string name="reset_message">你的感恩记录、列表和设置将从这部手机上永久清除。已导出的文件不受影响。</string>
+    <string name="reset_advice">如需保留副本，请先导出日记。</string>
+    <string name="reset_closing">应用将会关闭。重新打开即可从头开始。</string>
+    <string name="reset_understood">我明白所有内容都无法恢复</string>
+    <string name="reset_button">立即清除全部</string>
+    <string name="reset_failed">Android 拒绝清除数据。你可以在手机设置中，从本应用的存储页面进行清除。</string>
+
+    <!-- Editing the recipients and categories -->
+    <string name="labels_help">关闭不需要的项目。你添加的项目可以重命名；从未使用过的还可以删除。</string>
+    <string name="labels_add">添加项目</string>
+    <string name="labels_rename">重命名</string>
+    <string name="labels_name">名称</string>
+    <!-- %1$s: name of the entry -->
+    <string name="labels_rename_description">重命名“%1$s”</string>
+    <string name="labels_delete_description">删除“%1$s”</string>
+    <string name="labels_error_duplicate">列表中已有这个名称</string>
+    <string name="labels_error_too_long">名称太长</string>
+
+    <!-- Built-in recipients -->
+    <string name="recipient_spouse">伴侣</string>
+    <string name="recipient_parent">父母</string>
+    <string name="recipient_child">孩子</string>
+    <string name="recipient_sibling">兄弟姐妹</string>
+    <string name="recipient_grandparent">祖父母</string>
+    <string name="recipient_family">其他家人</string>
+    <string name="recipient_friend">朋友</string>
+    <string name="recipient_colleague">同事</string>
+    <string name="recipient_teacher">老师或导师</string>
+    <string name="recipient_caregiver">照护者</string>
+    <string name="recipient_neighbor">邻居</string>
+    <string name="recipient_stranger">陌生人</string>
+    <string name="recipient_god">神</string>
+    <string name="recipient_nature">大自然</string>
+    <string name="recipient_self">我自己</string>
+    <string name="recipient_other">其他</string>
+
+    <!-- Built-in categories -->
+    <string name="category_family">家庭</string>
+    <string name="category_friendship">友情</string>
+    <string name="category_love">爱情</string>
+    <string name="category_health">健康</string>
+    <string name="category_work">工作</string>
+    <string name="category_help">得到的帮助</string>
+    <string name="category_learning">学习</string>
+    <string name="category_spirituality">心灵</string>
+    <string name="category_nature">自然</string>
+    <string name="category_food">美食</string>
+    <string name="category_home">居家</string>
+    <string name="category_leisure">休闲</string>
+    <string name="category_small_joys">小确幸</string>
+</resources>
