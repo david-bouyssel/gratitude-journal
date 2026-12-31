@@ -49,6 +49,26 @@
         <item quantity="other">%d gratitudes</item>
     </plurals>
 
+    <!-- Statistics -->
+    <string name="stats_empty">Your statistics will appear here once you have written a few gratitudes.</string>
+    <string name="stats_streak">Current streak</string>
+    <string name="stats_best_streak">Longest streak</string>
+    <string name="stats_months">Gratitudes in the last six months</string>
+    <string name="stats_period_month">30 days</string>
+    <string name="stats_period_year">12 months</string>
+    <string name="stats_period_all">Everything</string>
+    <string name="stats_days">Days written</string>
+    <string name="stats_gratitudes">Gratitudes</string>
+    <string name="stats_who">Who you thank</string>
+    <string name="stats_categories">Categories</string>
+    <string name="stats_words">Words you often use</string>
+    <string name="stats_others">All others</string>
+    <string name="stats_period_empty">Nothing written during this period.</string>
+    <plurals name="day_count">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+
     <!-- Settings -->
     <string name="settings_appearance">Appearance</string>
     <string name="settings_theme">Theme</string>

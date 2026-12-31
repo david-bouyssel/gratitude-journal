@@ -1,9 +1,7 @@
 package io.github.davidbouyssel.gratitude.ui
 
 import androidx.annotation.StringRes
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.consumeWindowInsets
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DateRange
@@ -18,7 +16,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
@@ -40,6 +37,7 @@ import io.github.davidbouyssel.gratitude.ui.common.rememberToday
 import io.github.davidbouyssel.gratitude.ui.day.DayRoute
 import io.github.davidbouyssel.gratitude.ui.settings.LabelsRoute
 import io.github.davidbouyssel.gratitude.ui.settings.SettingsRoute
+import io.github.davidbouyssel.gratitude.ui.stats.StatsRoute
 import java.time.LocalDate
 
 enum class Tab(val route: String, @StringRes val label: Int) {
@@ -97,7 +95,7 @@ fun MainNavigation(services: AppServices, repository: JournalRepository) {
                     onBack = { navController.popBackStack() },
                 )
             }
-            composable(Tab.STATS.route) { ComingSoon(Tab.STATS) }
+            composable(Tab.STATS.route) { StatsRoute(repository, rememberToday(services.today)) }
             composable(Tab.SETTINGS.route) {
                 SettingsRoute(services, onOpenLabels = { navController.navigate("labels/$it") })
             }
@@ -125,12 +123,5 @@ fun TabBar(selected: Tab, onSelect: (Tab) -> Unit) {
                 ),
             )
         }
-    }
-}
-
-@Composable
-private fun ComingSoon(tab: Tab) {
-    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Text(stringResource(tab.label), style = MaterialTheme.typography.headlineMedium)
     }
 }
