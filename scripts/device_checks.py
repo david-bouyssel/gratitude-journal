@@ -38,6 +38,13 @@ def find(label):
     return None
 
 
+def scroll_down():
+    """Slowly, by a third of the screen, so that nothing is skipped whatever the screen size."""
+    width, height = map(int, re.findall(r"(\d+)x(\d+)", adb("shell", "wm", "size"))[-1])
+    x = str(width // 2)
+    adb("shell", "input", "swipe", x, str(height * 2 // 3), x, str(height // 3), "800")
+
+
 def tap(label, scroll=False, attempts=20):
     for _ in range(attempts):
         position = find(label)
@@ -46,7 +53,7 @@ def tap(label, scroll=False, attempts=20):
             time.sleep(1)
             return
         if scroll:
-            adb("shell", "input", "swipe", "300", "1000", "300", "500", "300")
+            scroll_down()
         time.sleep(1)
     texts = [n.get("text") for n in screen().iter("node") if n.get("text")]
     raise SystemExit(f"FAILED: '{label}' is not on screen. Found: {texts}")
@@ -130,8 +137,8 @@ def main():
 
     tap("Settings")
     tap("Erase everything", scroll=True)
-    tap("I understand that nothing can be recovered")
-    tap("Erase everything now")
+    tap("I understand that nothing can be recovered", scroll=True)
+    tap("Erase everything now", scroll=True)
     wait_until("erasing leaves no journal, key or settings", lambda: not re.search(r"journal|settings", files()))
     wait_until("erasing cancels the reminder", lambda: not alarm_planned())
     wait_until("the app has closed", lambda: not adb("shell", "pidof", APP, check=False).strip())
